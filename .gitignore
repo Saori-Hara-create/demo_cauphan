@@ -1,0 +1,7 @@
+# .NET build artifacts (giữ lại thư mục /plugins chứa 8 tệp .dll hộp đen để minh chứng COP)
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
