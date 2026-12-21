@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- CHỨNG MINH TÁI SỬ DỤNG HỘP ĐEN (BLACK-BOX REUSE):
+       Project 2 (Ứng dụng Quầy Thu Ngân POS) KHÔNG tham chiếu bất kỳ dự án Component.*.csproj nào.
+       Chỉ tham chiếu hợp đồng COP.Contracts và khung chứa COP.Container để nạp lại 8 tệp .dll trong /plugins. -->
+  <ItemGroup>
+    <ProjectReference Include="..\COP.Contracts\COP.Contracts.csproj" />
+    <ProjectReference Include="..\COP.Container\COP.Container.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
