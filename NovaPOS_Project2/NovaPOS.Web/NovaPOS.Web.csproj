@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NovaPOS.Web</AssemblyName>
+    <RootNamespace>NovaPOS.Web</RootNamespace>
+  </PropertyGroup>
+
+  <!-- TÁI SỬ DỤNG NHỊ PHÂN HỘP ĐEN (BINARY BLACK-BOX REUSE):
+       Project 2 hoàn toàn ĐỘC LẬP, không có bất kỳ <ProjectReference> nào tới mã nguồn Project 1.
+       Chỉ tham chiếu 2 tệp nhị phân COP.Contracts.dll & COP.Container.dll trong thư mục /libs
+       và nạp động 8 cấu phần hộp đen trong thư mục /plugins tại thời gian chạy. -->
+  <ItemGroup>
+    <Reference Include="COP.Contracts">
+      <HintPath>..\libs\COP.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="COP.Container">
+      <HintPath>..\libs\COP.Container.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

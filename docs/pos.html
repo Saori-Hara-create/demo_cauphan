@@ -1,283 +1,738 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartShop POS Terminal (Project 2) — Tái sử dụng 8 Cấu phần Hộp đen (.DLL)</title>
+  <title>NovaPOS Retail Terminal — Project 2 Độc lập Tái sử dụng 8 Cấu phần .DLL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito+Sans:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       NovaPOS Retail Terminal — Dedicated Light Retail Design System
+       Generated via ui-ux-pro-max (Rubik + Nunito Sans | Emerald + Coral)
+       Completely distinct visual identity from App 1 (Dark Console)
+       ===================================================================== */
     :root {
-      --color-background: #0B1120;
-      --color-surface: #0F172A;
-      --color-card: #162033;
-      --color-card-elevated: #1D2A42;
-      --color-muted: #111A2E;
-      --color-foreground: #F8FAFC;
-      --color-muted-foreground: #94A3B8;
-      --color-border: rgba(148, 163, 184, 0.16);
-      --color-border-strong: rgba(148, 163, 184, 0.28);
-      --color-accent: #10B981;
-      --color-accent-strong: #059669;
-      --color-accent-soft: rgba(16, 185, 129, 0.14);
-      --color-sky: #38BDF8;
-      --color-sky-soft: rgba(56, 189, 248, 0.14);
-      --color-amber: #F59E0B;
-      --color-amber-soft: rgba(245, 158, 11, 0.14);
-      --color-purple: #A78BFA;
-      --color-purple-soft: rgba(167, 139, 250, 0.14);
-      --font-sans: 'Inter', system-ui, sans-serif;
+      --bg: #ECFDF5;
+      --bg-subtle: #F0FDF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F4FBF8;
+      --ink: #064E3B;
+      --ink-body: #1E293B;
+      --ink-muted: #475569;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #D1FAE5;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-soft: #FFEDD5;
+      --border: #A7F3D0;
+      --border-neutral: #E2E8F0;
+      --shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.06);
+      --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.09);
+      --shadow-lg: 0 18px 40px rgba(6, 78, 59, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-head: 'Rubik', system-ui, sans-serif;
+      --font-body: 'Nunito Sans', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', Consolas, monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --transition: 160ms ease;
-    }
-
-    [data-theme="light"] {
-      --color-background: #F1F5F9;
-      --color-surface: #FFFFFF;
-      --color-card: #FFFFFF;
-      --color-card-elevated: #F8FAFC;
-      --color-muted: #F1F5F9;
-      --color-foreground: #0F172A;
-      --color-muted-foreground: #475569;
-      --color-border: #CBD5E1;
-      --color-border-strong: #94A3B8;
-      --color-accent: #047857;
-      --color-accent-strong: #059669;
-      --color-accent-soft: #DCFCE7;
-      --color-sky: #0369A1;
-      --color-sky-soft: #E0F2FE;
-      --color-amber: #B45309;
-      --color-amber-soft: #FEF3C7;
-      --color-purple: #6D28D9;
-      --color-purple-soft: #EDE9FE;
+      --t-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: var(--font-sans);
-      background: var(--color-background);
-      color: var(--color-foreground);
-      font-size: 13.5px;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 95% 0%, rgba(234, 88, 12, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--ink-body);
+      font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
     }
-    button, select, input, a { font-family: inherit; color: inherit; }
-    button, select, a { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 2px; }
 
-    /* TOPBAR */
-    .topbar {
-      background: var(--color-surface);
-      border-bottom: 1px solid var(--color-border);
-      padding: 14px 24px;
+    button, input, select, a { font-family: inherit; color: inherit; }
+    button, select, a { cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* ================= HEADER ================= */
+    .pos-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 28px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, #0284C7 0%, #059669 100%);
-      display: grid; place-items: center; color: #fff; flex-shrink: 0;
-    }
-    .brand h1 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand p { font-size: 12px; color: var(--color-muted-foreground); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
-    }
-    .badge-green { background: var(--color-accent-soft); color: var(--color-accent); }
-    .badge-sky { background: var(--color-sky-soft); color: var(--color-sky); }
-    .badge-amber { background: var(--color-amber-soft); color: var(--color-amber); }
-    .badge-purple { background: var(--color-purple-soft); color: var(--color-purple); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 38px; padding: 8px 14px; border-radius: var(--radius-sm);
-      border: 1px solid transparent; font-size: 12.5px; font-weight: 600;
-      text-decoration: none; transition: background var(--transition), border-color var(--transition);
-    }
-    .btn-primary { background: var(--color-accent-strong); color: #fff; }
-    .btn-primary:hover { background: #047857; }
-    .btn-sky { background: #0284C7; color: #fff; }
-    .btn-sky:hover { background: #0369A1; }
-    .btn-outline { background: var(--color-card); border-color: var(--color-border-strong); }
-    .btn-outline:hover { background: var(--color-card-elevated); }
-
-    /* REUSE PROOF STRIP */
-    .proof-strip {
-      max-width: 1440px; margin: 16px auto 0; padding: 0 24px;
-    }
-    .proof-box {
-      background: var(--color-card);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: var(--radius-lg);
-      padding: 14px 18px;
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .proof-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
-    .proof-dlls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    code.mono {
-      font-family: var(--font-mono); font-size: 11.5px; padding: 2px 6px;
-      border-radius: 5px; background: var(--color-muted); border: 1px solid var(--color-border);
+      gap: 12px;
     }
 
-    /* 3-COLUMN POS WORKSPACE */
-    .pos-grid {
-      max-width: 1440px;
-      margin: 16px auto 32px;
-      padding: 0 24px;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #FFFFFF;
       display: grid;
-      grid-template-columns: minmax(290px, 1fr) minmax(360px, 1.15fr) minmax(340px, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 1180px) {
-      .pos-grid { grid-template-columns: 1fr; }
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+      flex-shrink: 0;
     }
 
-    .card {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--color-border);
-    }
-    .card-head h2 { font-size: 15px; font-weight: 700; }
-
-    /* CATALOG */
-    .catalog-list { display: grid; gap: 10px; }
-    .prod-card {
-      background: var(--color-muted);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 12px;
+    .brand-name {
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-p2 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
       align-items: center;
       gap: 10px;
-      transition: border-color var(--transition);
-    }
-    .prod-card:hover { border-color: var(--color-sky); }
-    .prod-name { font-weight: 600; font-size: 13px; }
-    .prod-meta { font-size: 11.5px; color: var(--color-muted-foreground); margin-top: 2px; }
-    .prod-price { font-weight: 700; color: var(--color-sky); font-size: 13.5px; font-variant-numeric: tabular-nums; }
-
-    /* FORM & CART */
-    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--color-muted-foreground); margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%; min-height: 38px; padding: 7px 10px;
-      border-radius: var(--radius-sm); border: 1px solid var(--color-border-strong);
-      background: var(--color-muted); font-size: 13px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th {
-      text-align: left; padding: 8px; font-size: 11px; text-transform: uppercase;
-      color: var(--color-muted-foreground); background: var(--color-muted); border-bottom: 1px solid var(--color-border);
-    }
-    td { padding: 8px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
-    .qty-btn {
-      width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--color-border-strong);
-      background: var(--color-card); font-weight: 700; display: inline-grid; place-items: center;
+      flex-wrap: wrap;
     }
 
-    /* COMPARE & THERMAL RECEIPT */
-    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .quote-card {
-      background: var(--color-muted); border: 1px solid var(--color-border);
-      border-radius: var(--radius-md); padding: 12px;
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
     }
-    .quote-card.best { border-color: var(--color-accent); background: var(--color-accent-soft); }
-    .quote-price { font-size: 18px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums; }
 
-    .receipt-paper {
-      background: #0F172A;
-      color: #F8FAFC;
-      border: 1px dashed rgba(148, 163, 184, 0.45);
-      border-radius: var(--radius-md);
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .btn-ghost {
+      background: #FFFFFF;
+      border-color: var(--border-neutral);
+      color: var(--ink);
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--surface-muted);
+    }
+
+    .btn-emerald {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+    .btn-emerald:hover { background: var(--primary-hover); }
+
+    .btn-cta {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      min-height: 48px;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+    }
+    .btn-cta:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+    }
+
+    /* ================= MAIN 2-PANE POS LAYOUT ================= */
+    .pos-container {
+      max-width: 1420px;
+      margin: 20px auto 40px;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(380px, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .pos-container { grid-template-columns: 1fr; padding: 0 16px; }
+    }
+
+    /* Left Showcase Pane */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-neutral);
+      background: var(--surface-muted);
+      font-size: 13.5px;
+      transition: border-color var(--t-fast), background var(--t-fast);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-neutral);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: all var(--t-fast);
+    }
+
+    .cat-pill:hover { border-color: var(--primary); color: var(--ink); }
+    .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Product Cards Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1280px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-neutral);
+      border-radius: var(--radius-lg);
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+    }
+
+    .prod-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .prod-visual {
+      height: 112px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .prod-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .prod-sku-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .prod-title {
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .prod-specs {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .prod-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-neutral);
+    }
+
+    .prod-price {
+      font-family: var(--font-head);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-add {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 12.5px;
+      transition: background var(--t-fast), color var(--t-fast);
+    }
+
+    .btn-add:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Binary Reuse Proof Strip below Products */
+    .reuse-proof-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reuse-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .reuse-head h2 {
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dll-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dll-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* ================= RIGHT REGISTER / CHECKOUT PANEL ================= */
+    .register-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 82px;
+    }
+
+    .reg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border-neutral);
+    }
+
+    .reg-header h2 {
+      font-family: var(--font-head);
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+
+    .cart-badge {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .form-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-neutral);
+      background: var(--surface-muted);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    /* DLL Selector Box inside Register */
+    .dll-wiring-box {
+      background: var(--surface-muted);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .dll-wiring-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-hover);
+      margin-bottom: 8px;
+    }
+
+    /* Cart Items */
+    .cart-items {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-neutral);
+      border-radius: 10px;
+    }
+
+    .cart-row-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .cart-row-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-neutral);
+      background: #FFFFFF;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .qty-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Dual Quote Comparison Strip */
+    .quote-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-tile {
+      border-radius: 12px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-neutral);
+      background: #F8FAFC;
+    }
+
+    .q-tile.winner {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .q-dll {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .q-tile.winner .q-dll { color: var(--ink); }
+
+    .q-val {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* ================= RECEIPT MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .receipt-modal {
+      background: #FFFFFF;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid var(--border);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .thermal-paper {
+      background: #FFFDF7;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 12px;
+      padding: 18px;
       font-family: var(--font-mono);
       font-size: 12px;
+      color: #0F172A;
     }
-    [data-theme="light"] .receipt-paper {
-      background: #FFFBEB;
-      color: #1E293B;
-      border-color: #94A3B8;
+
+    .t-row { display: flex; justify-content: space-between; gap: 10px; margin: 5px 0; }
+    .t-hr { border: none; border-top: 1px dashed #94A3B8; margin: 10px 0; }
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ECFDF5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 12px;
     }
-    .receipt-line { display: flex; justify-content: space-between; margin: 4px 0; gap: 8px; }
-    .receipt-hr { border: none; border-top: 1px dashed rgba(148, 163, 184, 0.4); margin: 10px 0; }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <!-- TOP HEADER -->
+  <header class="pos-header">
     <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M6 12h12"/><path d="M6 16h8"/></svg>
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
       </div>
       <div>
-        <h1>SMARTSHOP POS &amp; BÁO GIÁ ĐẠI LÝ (PROJECT 2)</h1>
-        <p>Ứng dụng thứ 2 hoàn toàn độc lập — Tái sử dụng 100% hộp đen 8 tệp .DLL từ kho /plugins của Project 1</p>
+        <div class="brand-name">
+          <span>NovaPOS Retail Terminal</span>
+          <span class="tag-p2">PROJECT 2 ĐỘC LẬP</span>
+        </div>
+        <div class="brand-desc">Hệ thống Bán lẻ POS — Tái sử dụng 100% nhị phân hộp đen 8 tệp .DLL từ kho /plugins</div>
       </div>
     </div>
-    <div class="topbar-right">
-      <span class="badge badge-green" id="pos-runtime-badge">Container POS: Đang nạp /plugins...</span>
-      <a class="btn btn-outline" href="index.html">← Quay lại App 1 (COP Studio)</a>
-      <button class="btn btn-outline" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng / Tối">Sáng / Tối</button>
+
+    <div class="header-actions">
+      <span class="pill-status" id="pos-runtime-pill" role="status" aria-atomic="true">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span id="pos-runtime-text">Đang nạp 8 .DLL...</span>
+      </span>
+      <a class="btn btn-ghost" id="back-app1-link" href="index.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Về Project 1 (COP Studio)</span>
+      </a>
     </div>
   </header>
 
-  <section class="proof-strip">
-    <div class="proof-box">
-      <div>
-        <div class="proof-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--color-sky);" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>CHỨNG MINH TÁI SỬ DỤNG HỘP ĐEN (BLACK-BOX BINARY REUSE — 0% COPY CODE)</span>
+  <!-- MAIN 2-PANE RETAIL POS -->
+  <main class="pos-container">
+    <!-- LEFT: PRODUCT SHOWCASE -->
+    <section aria-label="Danh mục sản phẩm bán lẻ">
+      <div class="toolbar-card">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="pos-search" class="search-input" type="search" placeholder="Quét mã SKU hoặc tìm tên sản phẩm (Laptop, Màn hình, SSD, RAM)..." oninput="renderCatalog()" />
+          </div>
+          <button class="btn btn-emerald" onclick="resetSampleCart()">Nạp giỏ Đại lý mẫu</button>
         </div>
-        <div style="font-size:12px;color:var(--color-muted-foreground);margin-top:2px;">
-          Dự án <code class="mono">COP.PosWebHost.csproj</code> (cổng <code class="mono">:5299</code>) không chứa bất kỳ tham chiếu mã nguồn nào tới 8 dự án cấu phần, nhưng nạp trực tiếp các tệp nhị phân <code class="mono">/plugins/*.dll</code> đã biên dịch sẵn:
+        <div class="cat-pills" role="group" aria-label="Lọc danh mục sản phẩm">
+          <button class="cat-pill active" onclick="setCategory('ALL', this)">Tất cả (6)</button>
+          <button class="cat-pill" onclick="setCategory('Máy tính', this)">Máy tính</button>
+          <button class="cat-pill" onclick="setCategory('Hiển thị', this)">Hiển thị</button>
+          <button class="cat-pill" onclick="setCategory('Lưu trữ', this)">Lưu trữ</button>
+          <button class="cat-pill" onclick="setCategory('Linh kiện', this)">Linh kiện</button>
+          <button class="cat-pill" onclick="setCategory('Phụ kiện', this)">Phụ kiện</button>
         </div>
-        <div class="proof-dlls" id="reused-dll-badges"></div>
       </div>
-      <div style="text-align:right;">
-        <span class="badge badge-purple">Project #12 · Tái sử dụng 8/8 .DLL</span>
-      </div>
-    </div>
-  </section>
 
-  <main class="pos-grid">
-    <!-- CỘT 1: DANH MỤC SẢN PHẨM TẠI QUẦY POS -->
-    <section class="card">
-      <div class="card-head">
-        <h2>1. Danh mục Hàng hóa Quầy POS</h2>
-        <span class="badge badge-sky">6 sản phẩm</span>
+      <div class="product-grid" id="product-grid"></div>
+
+      <!-- BLACK-BOX BINARY REUSE PROOF -->
+      <div class="reuse-proof-card">
+        <div class="reuse-head">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--primary);" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Chứng minh Tái sử dụng Nhị phân Hộp đen (NovaPOS.sln · 0% Mã nguồn Project 1)</span>
+          </h2>
+          <span style="font-size:12px;font-weight:700;color:var(--primary-hover);">Chỉ tham chiếu libs/COP.Contracts.dll + libs/COP.Container.dll</span>
+        </div>
+        <div class="dll-chips" id="dll-chips"></div>
       </div>
-      <div class="catalog-list" id="catalog-list"></div>
     </section>
 
-    <!-- CỘT 2: PHIẾU BÁN HÀNG & CHỌN CẤU PHẦN TÁI SỬ DỤNG -->
-    <section class="card">
-      <div class="card-head">
-        <h2>2. Phiếu Thu ngân &amp; Cấu phần Lắp ghép</h2>
-        <span class="badge badge-amber" id="cart-count-badge">2 mặt hàng</span>
+    <!-- RIGHT: CHECKOUT REGISTER -->
+    <aside class="register-panel" aria-label="Quầy tính tiền POS">
+      <div class="reg-header">
+        <h2>Phiếu Thanh toán POS</h2>
+        <span class="cart-badge" id="cart-badge">3 sản phẩm</span>
       </div>
 
       <div class="form-2">
@@ -286,12 +741,12 @@
           <input id="pos-customer" value="Đại lý Công nghệ Thái Nguyên" />
         </div>
         <div class="field">
-          <label for="pos-tier">Hạng thành viên</label>
-          <select id="pos-tier">
+          <label for="pos-tier">Hạng thẻ thành viên</label>
+          <select id="pos-tier" onchange="refreshQuotes()">
             <option value="Regular">Regular (Khách lẻ)</option>
             <option value="Silver">Silver (Bạc - 5%)</option>
-            <option value="Gold" selected>Gold (Đại lý Vàng - 10%)</option>
-            <option value="Platinum">Platinum (Đại lý VIP - 15%)</option>
+            <option value="Gold" selected>Gold (Vàng - 10%)</option>
+            <option value="Platinum">Platinum (VIP - 15%)</option>
           </select>
         </div>
       </div>
@@ -299,7 +754,7 @@
       <div class="form-2">
         <div class="field">
           <label for="pos-province">Khu vực giao hàng</label>
-          <select id="pos-province">
+          <select id="pos-province" onchange="refreshQuotes()">
             <option value="Thái Nguyên" selected>Thái Nguyên</option>
             <option value="Hà Nội">Hà Nội</option>
             <option value="Đà Nẵng">Đà Nẵng</option>
@@ -307,70 +762,72 @@
           </select>
         </div>
         <div class="field">
-          <label for="pos-voucher">Mã ưu đãi (COP50K / COP10)</label>
-          <input id="pos-voucher" value="COP10" />
+          <label for="pos-voucher">Mã khuyến mãi</label>
+          <input id="pos-voucher" value="COP10" oninput="refreshQuotes()" />
         </div>
       </div>
 
-      <div class="form-2">
+      <!-- DYNAMIC DLL PLUGINS SELECTOR -->
+      <div class="dll-wiring-box">
+        <div class="dll-wiring-title">Cấu phần .DLL hộp đen đang cắm vào quầy POS</div>
+        <div class="form-2" style="margin-bottom:8px;">
+          <div class="field">
+            <label for="dll-pricing">Định giá (IPricingComponent)</label>
+            <select id="dll-pricing" onchange="refreshQuotes()">
+              <option value="comp.pricing.tiered-vip" selected>TieredVip.dll</option>
+              <option value="comp.pricing.standard">Standard.dll</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dll-payment">Thanh toán (IPaymentComponent)</label>
+            <select id="dll-payment">
+              <option value="comp.payment.vietqr" selected>VietQR.dll</option>
+              <option value="comp.payment.ewallet">EWallet.dll</option>
+            </select>
+          </div>
+        </div>
         <div class="field">
-          <label for="pos-pricing-dll">Cấu phần Định giá (.DLL)</label>
-          <select id="pos-pricing-dll">
-            <option value="comp.pricing.tiered-vip" selected>Component.Pricing.TieredVip.dll</option>
-            <option value="comp.pricing.standard">Component.Pricing.Standard.dll</option>
+          <label for="dll-shipping">Vận chuyển (IShippingComponent)</label>
+          <select id="dll-shipping" onchange="refreshQuotes()">
+            <option value="comp.shipping.ghn-adapter" selected>GhnAdapter.dll (COTS Wrapper)</option>
+            <option value="comp.shipping.internal">InternalExpress.dll (Nội bộ)</option>
           </select>
         </div>
-        <div class="field">
-          <label for="pos-payment-dll">Cấu phần Thanh toán (.DLL)</label>
-          <select id="pos-payment-dll">
-            <option value="comp.payment.vietqr" selected>Component.Payment.VietQR.dll</option>
-            <option value="comp.payment.ewallet">Component.Payment.EWallet.dll</option>
-          </select>
-        </div>
       </div>
 
-      <div class="field" style="margin-bottom:12px;">
-        <label for="pos-shipping-dll">Cấu phần Vận chuyển (.DLL)</label>
-        <select id="pos-shipping-dll">
-          <option value="comp.shipping.ghn-adapter" selected>Component.Shipping.GhnAdapter.dll (COTS Adapter)</option>
-          <option value="comp.shipping.internal">Component.Shipping.InternalExpress.dll (Nội bộ)</option>
-        </select>
-      </div>
+      <!-- CART LIST -->
+      <div class="cart-items" id="cart-items"></div>
 
-      <div style="margin-bottom:14px;overflow-x:auto;">
-        <table>
-          <thead>
-            <tr><th>Sản phẩm</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr>
-          </thead>
-          <tbody id="cart-tbody"></tbody>
-        </table>
-      </div>
+      <!-- AUTO PARALLEL 2-DLL QUOTE COMPARISON -->
+      <div class="quote-compare" id="quote-compare"></div>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-sky" style="flex:1;" onclick="compareQuotes()">So sánh Báo giá 2 .DLL</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="checkoutPos()">Chốt đơn &amp; In Hóa đơn POS</button>
-      </div>
-    </section>
-
-    <!-- CỘT 3: SO SÁNH BÁO GIÁ & HÓA ĐƠN NHIỆT POS -->
-    <section class="card">
-      <div class="card-head">
-        <h2>3. Báo giá Song song &amp; Hóa đơn POS</h2>
-        <span class="badge badge-green" id="pos-status-pill">Sẵn sàng</span>
-      </div>
-      <div id="quote-compare-area"></div>
-      <div id="receipt-area"></div>
-    </section>
+      <!-- PRIMARY CHECKOUT CTA -->
+      <button class="btn btn-cta" style="width:100%;" onclick="checkoutAndOpenReceipt()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>THANH TOÁN &amp; IN HÓA ĐƠN POS</span>
+      </button>
+    </aside>
   </main>
 
+  <!-- THERMAL RECEIPT MODAL -->
+  <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title" onclick="if(event.target===this) closeReceipt()">
+    <div class="receipt-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="receipt-modal-title" style="font-family:var(--font-head);font-size:17px;color:var(--ink);">Hóa đơn Nhiệt POS đã xuất</h2>
+        <button class="btn btn-ghost" style="min-height:34px;padding:4px 10px;" onclick="closeReceipt()">Đóng</button>
+      </div>
+      <div id="receipt-modal-body"></div>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_CATALOG = [
-      { sku: 'LAP-THINK', name: 'Laptop ThinkPad X1 Carbon Gen 12', unitPrice: 28500000, weightKg: 1.15, category: 'Máy tính' },
-      { sku: 'SSD-1TB', name: 'Ổ cứng NVMe Gen4 1TB', unitPrice: 1850000, weightKg: 0.40, category: 'Lưu trữ' },
-      { sku: 'KB-MECH', name: 'Bàn phím cơ không dây 75%', unitPrice: 1150000, weightKg: 1.20, category: 'Phụ kiện' },
-      { sku: 'MON-27Q', name: 'Màn hình 27" 2K IPS 100Hz', unitPrice: 5400000, weightKg: 4.80, category: 'Hiển thị' },
-      { sku: 'RAM-32G', name: 'Kit RAM DDR5 32GB 5600MHz', unitPrice: 2650000, weightKg: 0.25, category: 'Linh kiện' },
-      { sku: 'MOU-PRO', name: 'Chuột không dây Ergonomic Pro', unitPrice: 890000, weightKg: 0.20, category: 'Phụ kiện' }
+    const PRODUCTS = [
+      { sku: 'LAP-THINK', name: 'Laptop ThinkPad X1 Carbon', unitPrice: 28500000, weightKg: 1.15, category: 'Máy tính', specs: 'Intel Core Ultra 7 · 32GB · 1TB', icon: 'laptop' },
+      { sku: 'MON-27Q', name: 'Màn hình 27" 2K IPS 100Hz', unitPrice: 5400000, weightKg: 4.80, category: 'Hiển thị', specs: 'QHD 2560×1440 · 99% sRGB', icon: 'monitor' },
+      { sku: 'RAM-32G', name: 'Kit RAM DDR5 32GB 5600MHz', unitPrice: 2650000, weightKg: 0.25, category: 'Linh kiện', specs: 'Dual-Channel 2×16GB · CL36', icon: 'chip' },
+      { sku: 'SSD-1TB', name: 'Ổ cứng NVMe Gen4 1TB', unitPrice: 1850000, weightKg: 0.40, category: 'Lưu trữ', specs: 'Đọc 7400MB/s · Tản nhiệt nhôm', icon: 'drive' },
+      { sku: 'KB-MECH', name: 'Bàn phím cơ không dây 75%', unitPrice: 1150000, weightKg: 1.20, category: 'Phụ kiện', specs: 'Hot-Swap · 3 Mode · 4000mAh', icon: 'keyboard' },
+      { sku: 'MOU-PRO', name: 'Chuột Ergonomic Pro 8K', unitPrice: 890000, weightKg: 0.20, category: 'Phụ kiện', specs: 'Siêu nhẹ 58g · USB-C / 2.4GHz', icon: 'mouse' }
     ];
 
     const REUSED_DLLS = [
@@ -384,239 +841,272 @@
       'Component.Audit.EventLogger.dll'
     ];
 
-    let isLivePosApi = false;
-    let catalog = [...DEFAULT_CATALOG];
-    let cart = [
-      { sku: 'MON-27Q', productName: 'Màn hình 27" 2K IPS 100Hz', unitPrice: 5400000, quantity: 2, weightKg: 4.80 },
-      { sku: 'RAM-32G', productName: 'Kit RAM DDR5 32GB 5600MHz', unitPrice: 2650000, quantity: 1, weightKg: 0.25 }
-    ];
-    let localAuditSeq = 2001;
+    const PRODUCT_SVGS = {
+      laptop: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+      monitor: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
+      chip: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+      drive: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>',
+      keyboard: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg>',
+      mouse: '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg>'
+    };
+
+    let isLiveApi = false;
+    let activeCategory = 'ALL';
+    let catalog = [...PRODUCTS];
+    let cart = [];
+    let auditSeq = 3001;
 
     function fmtVnd(n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; }
-    function toggleTheme() {
-      const r = document.documentElement;
-      r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+    function resetSampleCart() {
+      cart = [
+        { sku: 'MON-27Q', productName: 'Màn hình 27" 2K IPS 100Hz', unitPrice: 5400000, quantity: 2, weightKg: 4.80 },
+        { sku: 'RAM-32G', productName: 'Kit RAM DDR5 32GB 5600MHz', unitPrice: 2650000, quantity: 1, weightKg: 0.25 }
+      ];
+      renderCart();
+      refreshQuotes();
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog();
     }
 
     function renderCatalog() {
-      document.getElementById('catalog-list').innerHTML = catalog.map(p => `
-        <div class="prod-card">
-          <div>
-            <div class="prod-name">${p.name}</div>
-            <div class="prod-meta"><code class="mono">${p.sku}</code> · ${p.category} · ${p.weightKg}kg</div>
-            <div class="prod-price">${fmtVnd(p.unitPrice)}</div>
+      const q = (document.getElementById('pos-search').value || '').trim().toLowerCase();
+      const list = catalog.filter(p => {
+        const okCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const okText = !q || [p.sku, p.name, p.category, p.specs].join(' ').toLowerCase().includes(q);
+        return okCat && okText;
+      });
+
+      document.getElementById('product-grid').innerHTML = list.map(p => `
+        <article class="prod-card">
+          <div class="prod-visual" aria-hidden="true">
+            <span class="prod-cat-tag">${p.category}</span>
+            ${PRODUCT_SVGS[p.icon] || PRODUCT_SVGS.chip}
+            <span class="prod-sku-tag">${p.sku}</span>
           </div>
-          <button class="btn btn-outline" onclick="addToCart('${p.sku}')">+ Thêm</button>
-        </div>
+          <div>
+            <h3 class="prod-title">${p.name}</h3>
+            <div class="prod-specs">${p.specs || ''}</div>
+          </div>
+          <div class="prod-bottom">
+            <span class="prod-price">${fmtVnd(p.unitPrice)}</span>
+            <button class="btn-add" onclick="addToCart('${p.sku}')">+ Thêm</button>
+          </div>
+        </article>
       `).join('');
     }
 
     function renderCart() {
-      const tbody = document.getElementById('cart-tbody');
       const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
-      document.getElementById('cart-count-badge').textContent = `${totalQty} sản phẩm`;
+      document.getElementById('cart-badge').textContent = `${totalQty} sản phẩm`;
+      const box = document.getElementById('cart-items');
       if (!cart.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-muted-foreground);padding:16px;">Giỏ hàng trống — Nhấn "+ Thêm" ở cột trái.</td></tr>';
+        box.innerHTML = '<div style="text-align:center;padding:18px;color:var(--ink-muted);background:#F8FAFC;border-radius:10px;">Giỏ hàng trống — Nhấn "+ Thêm" để chọn sản phẩm.</div>';
         return;
       }
-      tbody.innerHTML = cart.map((item, idx) => `
-        <tr>
-          <td><strong>${item.productName}</strong><br/><code class="mono">${item.sku}</code></td>
-          <td>${fmtVnd(item.unitPrice)}</td>
-          <td style="white-space:nowrap;">
-            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
-            <span style="display:inline-block;min-width:20px;text-align:center;font-weight:600;">${item.quantity}</span>
-            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-          </td>
-          <td style="font-weight:600;">${fmtVnd(item.unitPrice * item.quantity)}</td>
-        </tr>
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="cart-row">
+          <div>
+            <div class="cart-row-name">${item.productName}</div>
+            <div class="cart-row-sub">${fmtVnd(item.unitPrice)} × ${item.quantity} = <strong>${fmtVnd(item.unitPrice * item.quantity)}</strong></div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)" aria-label="Giảm số lượng">−</button>
+            <span style="min-width:18px;text-align:center;font-weight:800;">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)" aria-label="Tăng số lượng">+</button>
+          </div>
+        </div>
       `).join('');
     }
 
     function addToCart(sku) {
       const p = catalog.find(x => x.sku === sku);
       if (!p) return;
-      const existing = cart.find(x => x.sku === sku);
-      if (existing) existing.quantity += 1;
+      const found = cart.find(x => x.sku === sku);
+      if (found) found.quantity += 1;
       else cart.push({ sku: p.sku, productName: p.name, unitPrice: p.unitPrice, quantity: 1, weightKg: p.weightKg });
       renderCart();
+      refreshQuotes();
     }
 
     function changeQty(idx, delta) {
       cart[idx].quantity += delta;
       if (cart[idx].quantity <= 0) cart.splice(idx, 1);
       renderCart();
+      refreshQuotes();
     }
 
-    function buildPosDto() {
-      const now = new Date();
-      const tag = String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0') + String(now.getSeconds()).padStart(2,'0');
+    function buildRequest() {
+      const d = new Date();
+      const t = String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + String(d.getSeconds()).padStart(2,'0');
       return {
-        orderCode: `POS-${tag}`,
+        orderCode: `NPOS-${t}`,
         customerName: document.getElementById('pos-customer').value || 'Khách lẻ tại quầy',
         tier: document.getElementById('pos-tier').value,
         province: document.getElementById('pos-province').value,
         voucherCode: (document.getElementById('pos-voucher').value || '').trim().toUpperCase(),
-        pricingComponentId: document.getElementById('pos-pricing-dll').value,
-        shippingComponentId: document.getElementById('pos-shipping-dll').value,
-        paymentComponentId: document.getElementById('pos-payment-dll').value,
+        pricingComponentId: document.getElementById('dll-pricing').value,
+        shippingComponentId: document.getElementById('dll-shipping').value,
+        paymentComponentId: document.getElementById('dll-payment').value,
         items: cart
       };
     }
 
-    function simulatePipeline(dto, overridePricingId) {
-      const pricingId = overridePricingId || dto.pricingComponentId;
+    function simExec(dto, forcePricing) {
+      const pid = forcePricing || dto.pricingComponentId;
       const subtotal = dto.items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
       const weightKg = dto.items.reduce((s, i) => s + i.weightKg * i.quantity, 0);
       const weightG = Math.round(weightKg * 1000);
-
       let discount = 0, policy = '';
-      if (pricingId === 'comp.pricing.standard') {
-        if (dto.voucherCode === 'COP50K' && subtotal >= 500000) { discount = 50000; policy = 'Giá tiêu chuẩn + COP50K (-50.000đ)'; }
-        else policy = 'Giá bán lẻ tiêu chuẩn (không chiết khấu hạng)';
+      if (pid === 'comp.pricing.standard') {
+        if (dto.voucherCode === 'COP50K' && subtotal >= 500000) { discount = 50000; policy = 'Standard + COP50K'; }
+        else policy = 'Bán lẻ tiêu chuẩn';
       } else {
         const rates = { Regular: 0, Silver: 0.05, Gold: 0.10, Platinum: 0.15 };
-        const rate = rates[dto.tier] ?? 0;
-        const tDisc = Math.round(subtotal * rate);
-        const vDisc = dto.voucherCode === 'COP10' ? Math.round(subtotal * 0.05) : 0;
-        discount = Math.min(tDisc + vDisc, Math.round(subtotal * 0.30));
-        policy = `VIP ${dto.tier} (${Math.round(rate*100)}%)` + (vDisc > 0 ? ` + COP10 (-${fmtVnd(vDisc)})` : '');
+        const r = rates[dto.tier] ?? 0;
+        const tD = Math.round(subtotal * r);
+        const vD = dto.voucherCode === 'COP10' ? Math.round(subtotal * 0.05) : 0;
+        discount = Math.min(tD + vD, Math.round(subtotal * 0.30));
+        policy = `VIP ${dto.tier} (${Math.round(r*100)}%)` + (vD ? ' + COP10' : '');
       }
       const tax = Math.round((subtotal - discount) * 0.08);
       const isNorth = dto.province === 'Thái Nguyên' || dto.province === 'Hà Nội';
-      let shipFee = 0, carrier = '';
+      let ship = 0, carrier = '';
       if (dto.shippingComponentId === 'comp.shipping.ghn-adapter') {
         carrier = 'GHN COTS Adapter';
-        shipFee = subtotal >= 2000000 ? 0 : (isNorth ? 28000 : 42000) + Math.ceil(weightG / 500) * 4000;
+        ship = subtotal >= 2000000 ? 0 : (isNorth ? 28000 : 42000) + Math.ceil(weightG / 500) * 4000;
       } else {
         carrier = 'Internal Express';
-        shipFee = (isNorth ? 20000 : 35000) + Math.round(weightKg * 5000);
+        ship = (isNorth ? 20000 : 35000) + Math.round(weightKg * 5000);
       }
-      const grandTotal = subtotal - discount + tax + shipFee;
+      const total = subtotal - discount + tax + ship;
       const isQr = dto.paymentComponentId === 'comp.payment.vietqr';
-      const rand = Math.random().toString(16).substring(2, 8).toUpperCase();
-      localAuditSeq += 1;
+      const rnd = Math.random().toString(16).substring(2, 8).toUpperCase();
+      auditSeq += 1;
       return {
         success: true,
-        totalElapsedMs: 0.24,
         pricing: { subtotal, discountAmount: discount, taxAmount: tax, appliedPolicySummary: policy },
-        shipping: { carrierName: carrier, shippingFee: shipFee },
-        payment: {
-          channelName: isQr ? 'VietQR Napas247' : 'SmartPay E-Wallet',
-          transactionId: (isQr ? 'VQR-' : 'WAL-') + rand,
-          status: isQr ? 'CONFIRMED_INSTANT' : 'AUTHORIZED_CAPTURED'
-        },
-        audit: { auditId: `AUD-${localAuditSeq}` },
-        grandTotal
+        shipping: { carrierName: carrier, shippingFee: ship },
+        payment: { channelName: isQr ? 'VietQR Napas247' : 'SmartPay E-Wallet', transactionId: (isQr ? 'VQR-' : 'WAL-') + rnd, status: isQr ? 'CONFIRMED_INSTANT' : 'AUTHORIZED_CAPTURED' },
+        audit: { auditId: `AUD-${auditSeq}` },
+        grandTotal: total
       };
     }
 
-    async function compareQuotes() {
-      if (!cart.length) return;
-      const dto = buildPosDto();
+    async function refreshQuotes() {
+      const box = document.getElementById('quote-compare');
+      if (!cart.length) { box.innerHTML = ''; return; }
+      const dto = buildRequest();
       let std, vip, savings;
-      if (isLivePosApi) {
-        const res = await fetch('/api/pos/quote-compare', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto)
-        });
-        const data = await res.json();
-        std = data.standardQuote; vip = data.vipQuote; savings = data.savingsWithVip;
+      if (isLiveApi) {
+        const res = await fetch('/api/pos/quote-compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+        const d = await res.json();
+        std = d.standardQuote; vip = d.vipQuote; savings = d.savingsWithVip;
       } else {
-        std = simulatePipeline(dto, 'comp.pricing.standard');
-        vip = simulatePipeline(dto, 'comp.pricing.tiered-vip');
+        std = simExec(dto, 'comp.pricing.standard');
+        vip = simExec(dto, 'comp.pricing.tiered-vip');
         savings = std.grandTotal - vip.grandTotal;
       }
-
-      document.getElementById('pos-status-pill').textContent = 'Đã đối chiếu 2 .DLL Định giá';
-      document.getElementById('quote-compare-area').innerHTML = `
-        <div class="compare-grid">
-          <div class="quote-card">
-            <span class="badge badge-sky">Standard.dll</span>
-            <div class="quote-price">${fmtVnd(std.grandTotal)}</div>
-            <div style="font-size:11.5px;color:var(--color-muted-foreground);">Giảm: -${fmtVnd(std.pricing.discountAmount)} · VAT 8%: ${fmtVnd(std.pricing.taxAmount)}</div>
-          </div>
-          <div class="quote-card best">
-            <span class="badge badge-green">TieredVip.dll (Tối ưu)</span>
-            <div class="quote-price" style="color:var(--color-accent);">${fmtVnd(vip.grandTotal)}</div>
-            <div style="font-size:11.5px;color:var(--color-muted-foreground);">Giảm: -${fmtVnd(vip.pricing.discountAmount)} · Tiết kiệm <strong>${fmtVnd(savings)}</strong></div>
-          </div>
+      const vipBest = vip.grandTotal <= std.grandTotal;
+      box.innerHTML = `
+        <div class="q-tile ${!vipBest ? 'winner' : ''}">
+          <div class="q-dll">Standard.dll</div>
+          <div class="q-val">${fmtVnd(std.grandTotal)}</div>
+          <div class="q-sub">Giảm -${fmtVnd(std.pricing.discountAmount)} · VAT ${fmtVnd(std.pricing.taxAmount)}</div>
+        </div>
+        <div class="q-tile ${vipBest ? 'winner' : ''}">
+          <div class="q-dll">TieredVip.dll ${savings > 0 ? '★ Tiết kiệm' : ''}</div>
+          <div class="q-val">${fmtVnd(vip.grandTotal)}</div>
+          <div class="q-sub">${savings > 0 ? 'Rẻ hơn ' + fmtVnd(savings) : 'Giảm -' + fmtVnd(vip.pricing.discountAmount)}</div>
         </div>
       `;
     }
 
-    async function checkoutPos() {
+    async function checkoutAndOpenReceipt() {
       if (!cart.length) return;
-      const dto = buildPosDto();
+      const dto = buildRequest();
       let exec, ts;
-      if (isLivePosApi) {
-        const res = await fetch('/api/pos/checkout', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto)
-        });
-        const data = await res.json();
-        exec = data.execution; ts = data.receiptTimestamp;
+      if (isLiveApi) {
+        const res = await fetch('/api/pos/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+        const d = await res.json();
+        exec = d.execution; ts = d.receiptTimestamp;
       } else {
-        exec = simulatePipeline(dto);
+        exec = simExec(dto);
         ts = new Date().toLocaleString('vi-VN');
       }
 
-      document.getElementById('pos-status-pill').textContent = `Đã xuất hóa đơn ${dto.orderCode}`;
-      const pricingDll = dto.pricingComponentId === 'comp.pricing.standard' ? 'Component.Pricing.Standard.dll' : 'Component.Pricing.TieredVip.dll';
-      const shipDll = dto.shippingComponentId === 'comp.shipping.internal' ? 'Component.Shipping.InternalExpress.dll' : 'Component.Shipping.GhnAdapter.dll';
-      const payDll = dto.paymentComponentId === 'comp.payment.ewallet' ? 'Component.Payment.EWallet.dll' : 'Component.Payment.VietQR.dll';
+      const pDll = dto.pricingComponentId === 'comp.pricing.standard' ? 'Standard.dll' : 'TieredVip.dll';
+      const sDll = dto.shippingComponentId === 'comp.shipping.internal' ? 'InternalExpress.dll' : 'GhnAdapter.dll';
+      const payDll = dto.paymentComponentId === 'comp.payment.ewallet' ? 'EWallet.dll' : 'VietQR.dll';
 
-      document.getElementById('receipt-area').innerHTML = `
-        <div class="receipt-paper">
-          <div style="text-align:center;font-weight:700;font-size:13px;">SMARTSHOP POS TERMINAL (PROJECT 2)</div>
-          <div style="text-align:center;opacity:0.75;font-size:11px;">Hóa đơn bán hàng tái sử dụng 5 .DLL hộp đen</div>
-          <hr class="receipt-hr" />
-          <div class="receipt-line"><span>Mã HĐ:</span><strong>${dto.orderCode}</strong></div>
-          <div class="receipt-line"><span>Thời gian:</span><span>${ts}</span></div>
-          <div class="receipt-line"><span>Khách hàng:</span><span>${dto.customerName} (${dto.tier})</span></div>
-          <hr class="receipt-hr" />
-          ${dto.items.map(i => `<div class="receipt-line"><span>${i.quantity}x ${i.sku}</span><span>${fmtVnd(i.unitPrice * i.quantity)}</span></div>`).join('')}
-          <hr class="receipt-hr" />
-          <div class="receipt-line"><span>Tạm tính:</span><span>${fmtVnd(exec.pricing.subtotal)}</span></div>
-          <div class="receipt-line"><span>Chiết khấu:</span><span>-${fmtVnd(exec.pricing.discountAmount)}</span></div>
-          <div class="receipt-line"><span>VAT 8% (VietnamVat.dll):</span><span>${fmtVnd(exec.pricing.taxAmount)}</span></div>
-          <div class="receipt-line"><span>Vận chuyển (${exec.shipping.carrierName}):</span><span>${fmtVnd(exec.shipping.shippingFee)}</span></div>
-          <hr class="receipt-hr" />
-          <div class="receipt-line" style="font-size:14px;font-weight:700;"><span>TỔNG THANH TOÁN:</span><span>${fmtVnd(exec.grandTotal)}</span></div>
-          <div class="receipt-line"><span>Thanh toán:</span><span>${exec.payment.channelName}</span></div>
-          <div class="receipt-line"><span>Mã GD / Audit:</span><span>${exec.payment.transactionId} / ${exec.audit.auditId}</span></div>
-          <hr class="receipt-hr" />
-          <div style="font-size:10.5px;opacity:0.85;">
-            Chuỗi .DLL tái sử dụng: VietnamVat.dll → ${pricingDll} → ${shipDll} → ${payDll} → EventLogger.dll
+      document.getElementById('receipt-modal-body').innerHTML = `
+        <div class="thermal-paper">
+          <div style="text-align:center;font-weight:700;font-size:13.5px;">NOVAPOS RETAIL TERMINAL</div>
+          <div style="text-align:center;color:#475569;font-size:11px;">Project 2 Độc lập · Tái sử dụng 5 .DLL hộp đen</div>
+          <hr class="t-hr" />
+          <div class="t-row"><span>Số hóa đơn:</span><strong>${dto.orderCode}</strong></div>
+          <div class="t-row"><span>Ngày giờ:</span><span>${ts}</span></div>
+          <div class="t-row"><span>Khách hàng:</span><span>${dto.customerName} (${dto.tier})</span></div>
+          <hr class="t-hr" />
+          ${dto.items.map(i => `<div class="t-row"><span>${i.quantity}× ${i.sku}</span><span>${fmtVnd(i.unitPrice * i.quantity)}</span></div>`).join('')}
+          <hr class="t-hr" />
+          <div class="t-row"><span>Tạm tính:</span><span>${fmtVnd(exec.pricing.subtotal)}</span></div>
+          <div class="t-row"><span>Chiết khấu (${pDll}):</span><span>-${fmtVnd(exec.pricing.discountAmount)}</span></div>
+          <div class="t-row"><span>VAT 8% (VietnamVat.dll):</span><span>${fmtVnd(exec.pricing.taxAmount)}</span></div>
+          <div class="t-row"><span>Vận chuyển (${sDll}):</span><span>${fmtVnd(exec.shipping.shippingFee)}</span></div>
+          <hr class="t-hr" />
+          <div class="t-row" style="font-size:15px;font-weight:700;color:#064E3B;"><span>TỔNG THANH TOÁN:</span><span>${fmtVnd(exec.grandTotal)}</span></div>
+          <div class="t-row"><span>Kênh thanh toán:</span><span>${exec.payment.channelName}</span></div>
+          <div class="t-row"><span>Mã GD / Kiểm toán:</span><span>${exec.payment.transactionId} / ${exec.audit.auditId}</span></div>
+          <div class="qr-box">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#064E3B" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+            </svg>
+            <div style="font-size:11px;line-height:1.4;">
+              <strong>Xác thực hộp đen thành công</strong><br/>
+              Chuỗi .DLL: VietnamVat → ${pDll} → ${sDll} → ${payDll} → EventLogger
+            </div>
           </div>
         </div>
       `;
+      document.getElementById('receipt-modal').classList.add('open');
     }
 
-    async function initPos() {
-      document.getElementById('reused-dll-badges').innerHTML =
-        REUSED_DLLS.map(d => `<code class="mono">${d}</code>`).join('');
+    function closeReceipt() {
+      document.getElementById('receipt-modal').classList.remove('open');
+    }
 
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReceipt(); });
+
+    async function init() {
+      document.getElementById('dll-chips').innerHTML = REUSED_DLLS.map(d => `<span class="dll-chip">${d}</span>`).join('');
       const preferStatic = location.protocol === 'file:' || location.hostname.endsWith('github.io');
       if (!preferStatic) {
+        document.getElementById('back-app1-link').href = 'http://localhost:5188';
         try {
           const res = await fetch('/api/pos/info', { signal: AbortSignal.timeout(1500) });
           if (res.ok) {
             const data = await res.json();
-            isLivePosApi = true;
-            catalog = data.catalog;
-            document.getElementById('pos-runtime-badge').textContent = `.NET 9 Live POS (:5299) — Tái sử dụng ${data.reusedAssembliesCount} .DLL thật`;
+            isLiveApi = true;
+            catalog = data.catalog.map((p, idx) => ({ ...p, icon: PRODUCTS[idx]?.icon || 'chip' }));
+            document.getElementById('pos-runtime-text').textContent = `.NET 9 Live (:5299) · Tái sử dụng ${data.reusedAssembliesCount} .DLL thật`;
           }
-        } catch { isLivePosApi = false; }
+        } catch { isLiveApi = false; }
       }
-      if (!isLivePosApi) {
-        document.getElementById('pos-runtime-badge').textContent = 'Web Demo POS (GitHub Pages) — 8 .DLL Metadata';
+      if (!isLiveApi) {
+        document.getElementById('pos-runtime-text').textContent = 'Web Demo NovaPOS · 8 .DLL Hộp đen';
       }
       renderCatalog();
-      renderCart();
-      await compareQuotes();
-      await checkoutPos();
+      resetSampleCart();
     }
 
-    initPos();
+    init();
   </script>
 </body>
 </html>
