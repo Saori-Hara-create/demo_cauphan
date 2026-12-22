@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaPOS Retail Suite — Project 2 Độc lập Tái sử dụng 8 Cấu phần .DLL</title>
+  <title>NovaPOS Retail Suite — Project 2 Độc lập (4 Phân hệ · Tái sử dụng 8 .DLL)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito+Sans:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -40,10 +40,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: var(--font-body);
       background:
-        radial-gradient(900px 420px at 10% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(900px 420px at 8% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
         radial-gradient(700px 380px at 95% 0%, rgba(234, 88, 12, 0.08), transparent 55%),
         var(--bg);
       color: var(--ink-body);
@@ -51,11 +52,16 @@
       line-height: 1.5;
       min-height: 100vh;
     }
+
     button, input, select, a { font-family: inherit; color: inherit; }
     button, select, a { cursor: pointer; }
     :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-modal, #receipt-modal * { visibility: visible; }
+      #receipt-modal { position: absolute; inset: 0; background: #fff; padding: 0; }
+      .no-print { display: none !important; }
     }
 
     /* ================= HEADER & MODULE TABS ================= */
@@ -63,33 +69,39 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--border);
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      padding: 12px 26px 0;
       position: sticky;
       top: 0;
       z-index: 30;
     }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+    }
+
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
       width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
       color: #fff; display: grid; place-items: center;
-      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25); flex-shrink: 0;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.25); flex-shrink: 0;
     }
     .brand-name {
-      font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--ink);
-      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-head); font-size: 18.5px; font-weight: 700;
+      color: var(--ink); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .tag-p2 {
-      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       background: var(--accent-soft); color: var(--accent-hover);
       padding: 2px 8px; border-radius: 999px;
     }
     .brand-desc { font-size: 12px; color: var(--ink-muted); }
+
     .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .pill-status {
@@ -99,123 +111,146 @@
       font-size: 12px; font-weight: 700;
     }
     .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--primary);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
     }
 
-    /* MODULE NAV STRIP */
-    .module-nav {
-      background: #FFFFFF;
-      border-bottom: 1.5px solid var(--border-neutral);
-      padding: 0 28px;
+    /* Navigation Tabs */
+    .module-tabs {
       display: flex;
-      align-items: center;
       gap: 6px;
       overflow-x: auto;
-    }
-    .mod-tab {
-      display: inline-flex; align-items: center; gap: 8px;
-      min-height: 48px; padding: 10px 16px;
-      border: none; border-bottom: 3px solid transparent;
-      background: transparent; color: var(--ink-muted);
-      font-weight: 700; font-size: 13.5px; white-space: nowrap;
-      transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
-    }
-    .mod-tab:hover { color: var(--ink); background: var(--surface-muted); }
-    .mod-tab.active { color: var(--primary-hover); border-bottom-color: var(--primary); background: var(--surface-muted); }
-    .mod-count {
-      font-family: var(--font-mono); font-size: 11px; padding: 1px 7px;
-      border-radius: 999px; background: var(--primary-soft); color: var(--ink);
+      padding-top: 2px;
     }
 
-    /* BUTTONS */
+    .mtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+    }
+
+    .mtab:hover { color: var(--ink); background: var(--surface-muted); border-radius: 8px 8px 0 0; }
+    .mtab.active {
+      color: var(--primary-hover);
+      border-bottom-color: var(--primary);
+      background: var(--surface-muted);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .mtab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--border-neutral);
+      color: var(--ink);
+    }
+    .mtab.active .mtab-count { background: var(--primary-soft); color: var(--ink); }
+
+    /* ================= BUTTONS & COMMON ================= */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 40px; padding: 8px 14px; border-radius: var(--radius-sm);
-      border: 1.5px solid transparent; font-weight: 700; font-size: 13px;
+      min-height: 38px; padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid transparent; font-weight: 700; font-size: 12.5px;
       text-decoration: none; transition: all var(--t-fast);
     }
-    .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 12px; }
     .btn-ghost { background: #fff; border-color: var(--border-neutral); color: var(--ink); }
     .btn-ghost:hover { border-color: var(--primary); background: var(--surface-muted); }
-    .btn-emerald { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(5,150,105,0.22); }
     .btn-emerald:hover { background: var(--primary-hover); }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-sky:hover { background: #0369A1; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #B91C1C; }
     .btn-cta {
       background: var(--accent); color: #fff; font-family: var(--font-head);
-      font-size: 14px; min-height: 46px; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+      font-size: 14px; min-height: 46px; box-shadow: 0 6px 16px rgba(234,88,12,0.26);
     }
     .btn-cta:hover { background: var(--accent-hover); }
 
-    /* WORKSPACE PANELS */
-    .workspace { max-width: 1440px; margin: 18px auto 40px; padding: 0 28px; }
-    @media (max-width: 860px) { .workspace, .pos-header, .module-nav { padding-left: 14px; padding-right: 14px; } }
-    .mod-panel { display: none; animation: fadeIn 180ms ease; }
-    .mod-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    code.mono {
+      font-family: var(--font-mono); font-size: 11.5px; padding: 2px 6px;
+      border-radius: 5px; background: var(--surface-muted); border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .b-green { background: var(--primary-soft); color: var(--ink); }
+    .b-orange { background: var(--accent-soft); color: var(--accent-hover); }
+    .b-sky { background: var(--sky-soft); color: #0369A1; }
+    .b-red { background: var(--danger-soft); color: #991B1B; }
+
+    /* ================= WORKSPACE PANELS ================= */
+    .main-wrap { max-width: 1420px; margin: 18px auto 40px; padding: 0 26px; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
 
     .card {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
     }
+
     .card-head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 14px;
       border-bottom: 1.5px solid var(--border-neutral);
     }
     .card-head h2 { font-family: var(--font-head); font-size: 16px; color: var(--ink); }
-    .card-sub { font-size: 12.5px; color: var(--ink-muted); }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
-    }
-    .badge-green { background: var(--primary-soft); color: var(--ink); }
-    .badge-orange { background: var(--accent-soft); color: var(--accent-hover); }
-    .badge-sky { background: var(--sky-soft); color: var(--sky); }
-    .badge-red { background: var(--danger-soft); color: var(--danger); }
-    code.mono {
-      font-family: var(--font-mono); font-size: 11.5px; padding: 2px 6px;
-      border-radius: 5px; background: var(--surface-muted); border: 1px solid var(--border); color: var(--ink);
-    }
-
-    /* ================= TAB 1: POS REGISTER ================= */
+    /* TAB 1: 2-PANE POS */
     .pos-layout {
-      display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(390px, 0.92fr);
-      gap: 20px; align-items: start;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(385px, 0.95fr);
+      gap: 20px;
+      align-items: start;
     }
-    @media (max-width: 1080px) { .pos-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .pos-layout { grid-template-columns: 1fr; } .main-wrap { padding: 0 14px; } }
 
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .search-wrap { position: relative; flex: 1; min-width: 220px; }
     .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
     .search-input {
-      width: 100%; min-height: 42px; padding: 9px 12px 9px 40px;
-      border-radius: 10px; border: 1.5px solid var(--border-neutral); background: var(--surface-muted); font-size: 13.5px;
+      width: 100%; min-height: 42px; padding: 8px 14px 8px 40px;
+      border-radius: 10px; border: 1.5px solid var(--border-neutral);
+      background: var(--surface-muted); font-size: 13.5px;
     }
     .search-input:focus { border-color: var(--primary); background: #fff; outline: none; }
 
     .cat-pills { display: flex; gap: 7px; flex-wrap: wrap; }
     .cat-pill {
       min-height: 34px; padding: 5px 13px; border-radius: 999px;
-      border: 1.5px solid var(--border-neutral); background: #fff; color: var(--ink-muted);
-      font-weight: 700; font-size: 12px; transition: all var(--t-fast);
+      border: 1.5px solid var(--border-neutral); background: #fff;
+      color: var(--ink-muted); font-weight: 700; font-size: 12px;
     }
     .cat-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
     @media (max-width: 1280px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
 
     .prod-card {
       background: var(--surface); border: 1.5px solid var(--border-neutral);
-      border-radius: var(--radius-md); padding: 14px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
-      transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+      border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column;
+      gap: 10px; box-shadow: var(--shadow-sm); transition: all var(--t-fast);
     }
     .prod-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
     .prod-visual {
       height: 92px; border-radius: 10px;
       background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
@@ -223,103 +258,100 @@
     }
     .prod-cat-tag {
       position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700;
-      background: rgba(255,255,255,0.92); color: var(--ink); padding: 2px 8px;
-      border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.92); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border);
     }
     .prod-stock-tag {
       position: absolute; top: 8px; right: 8px; font-family: var(--font-mono);
       font-size: 10.5px; font-weight: 600; color: var(--primary-hover);
-      background: rgba(255,255,255,0.92); padding: 2px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); padding: 2px 7px; border-radius: 6px;
     }
-    .prod-title { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.25; }
-    .prod-specs { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .prod-title { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--ink); }
+    .prod-specs { font-size: 11.5px; color: var(--ink-muted); }
     .prod-bottom {
       margin-top: auto; display: flex; align-items: center; justify-content: space-between;
       padding-top: 8px; border-top: 1px dashed var(--border-neutral);
     }
-    .prod-price { font-family: var(--font-head); font-size: 15.5px; font-weight: 700; color: var(--primary-hover); font-variant-numeric: tabular-nums; }
+    .prod-price { font-family: var(--font-head); font-size: 15.5px; font-weight: 700; color: var(--primary-hover); }
     .btn-add {
       min-height: 34px; padding: 5px 11px; border-radius: 8px; border: none;
       background: var(--primary-soft); color: var(--ink); font-weight: 800; font-size: 12px;
     }
     .btn-add:hover { background: var(--primary); color: #fff; }
 
-    /* REGISTER SIDEBAR */
+    /* Register Panel */
     .register-panel {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-md);
-      position: sticky; top: 76px;
+      position: sticky; top: 118px;
     }
-    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
     .field input, .field select {
-      width: 100%; min-height: 36px; padding: 6px 10px;
-      border-radius: 8px; border: 1.5px solid var(--border-neutral);
-      background: var(--surface-muted); font-size: 12.5px; font-weight: 600;
+      width: 100%; min-height: 36px; padding: 6px 9px; border-radius: 8px;
+      border: 1.5px solid var(--border-neutral); background: var(--surface-muted);
+      font-size: 12.5px; font-weight: 600;
     }
+    .field input:focus, .field select:focus { border-color: var(--primary); background: #fff; outline: none; }
+
     .dll-wiring-box {
       background: var(--surface-muted); border: 1.5px dashed var(--border);
       border-radius: 12px; padding: 10px 12px; margin: 10px 0;
     }
-    .cart-items { max-height: 195px; overflow-y: auto; margin-bottom: 10px; display: grid; gap: 7px; }
+    .cart-items { max-height: 195px; overflow-y: auto; display: grid; gap: 7px; margin-bottom: 10px; }
     .cart-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 10px; background: #F8FAFC; border: 1px solid var(--border-neutral); border-radius: 9px;
     }
     .qty-btn {
       width: 26px; height: 26px; border-radius: 6px; border: 1.5px solid var(--border-neutral);
-      background: #fff; font-weight: 800; display: inline-grid; place-items: center; color: var(--ink);
+      background: #fff; font-weight: 800; display: inline-grid; place-items: center;
     }
-    .quote-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .q-tile { border-radius: 10px; padding: 10px; border: 1.5px solid var(--border-neutral); background: #F8FAFC; }
+    .qty-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    .quote-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .q-tile {
+      border-radius: 10px; padding: 9px 11px; border: 1.5px solid var(--border-neutral); background: #F8FAFC;
+    }
     .q-tile.winner { border-color: var(--primary); background: var(--primary-soft); }
-    .q-val { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .q-val { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--ink); }
 
     .held-strip {
       display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
     }
 
-    /* ================= TABLES & KPIS (TABS 2, 3, 4) ================= */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi-card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm);
+    /* KPI & TABLES (TABS 2, 3, 4) */
+    .kpi-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;
     }
-    .kpi-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
-    .kpi-val { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    @media (max-width: 900px) { .kpi-4 { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 15px 17px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .kpi-num { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--ink-muted); }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
       text-align: left; padding: 10px 12px; font-size: 11.5px; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--ink-muted); background: var(--surface-muted);
-      border-bottom: 1.5px solid var(--border); white-space: nowrap;
+      color: var(--ink-muted); background: var(--surface-muted); border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
     }
-    td { padding: 11px 12px; border-bottom: 1px solid var(--border-neutral); vertical-align: middle; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border-neutral); vertical-align: top; }
     tbody tr:hover td { background: var(--surface-muted); }
 
-    .code-snippet {
+    .code-proof {
       background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px 16px;
-      font-family: var(--font-mono); font-size: 12px; overflow-x: auto; line-height: 1.6;
-    }
-
-    /* FAILOVER BLAME CARD */
-    .blame-alert {
-      border: 2px solid var(--danger); background: var(--danger-soft);
-      border-radius: 14px; padding: 16px 18px; margin-top: 14px;
-    }
-    .recovery-alert {
-      border: 2px solid var(--primary); background: var(--primary-soft);
-      border-radius: 14px; padding: 16px 18px; margin-top: 14px;
+      font-family: var(--font-mono); font-size: 12px; overflow-x: auto; line-height: 1.55;
+      margin-bottom: 14px;
     }
 
     /* RECEIPT MODAL */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(6, 78, 59, 0.45);
-      backdrop-filter: blur(4px); display: none; place-items: center; padding: 20px; z-index: 50;
+      backdrop-filter: blur(4px); display: none; place-items: center; padding: 20px; z-index: 60;
     }
     .modal-backdrop.open { display: grid; }
     .receipt-modal {
@@ -331,75 +363,73 @@
       background: #FFFDF7; border: 1.5px dashed #94A3B8; border-radius: 12px;
       padding: 18px; font-family: var(--font-mono); font-size: 12px; color: #0F172A;
     }
-    .t-row { display: flex; justify-content: space-between; gap: 10px; margin: 5px 0; }
-    .t-hr { border: none; border-top: 1px dashed #94A3B8; margin: 10px 0; }
-    .qr-box {
-      display: flex; align-items: center; gap: 12px; background: #ECFDF5;
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 12px;
-    }
+    .t-row { display: flex; justify-content: space-between; gap: 10px; margin: 4px 0; }
+    .t-hr { border: none; border-top: 1px dashed #94A3B8; margin: 9px 0; }
   </style>
 </head>
 <body>
-  <header class="pos-header">
-    <div class="brand">
-      <div class="brand-logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      </div>
-      <div>
-        <div class="brand-name">
-          <span>NovaPOS Retail Suite</span>
-          <span class="tag-p2">PROJECT 2 ĐỘC LẬP</span>
+  <header class="pos-header no-print">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </div>
-        <div class="brand-desc">Hệ thống POS 4 phân hệ — Tái sử dụng 100% nhị phân hộp đen 8 tệp .DLL (0% mã nguồn Project 1)</div>
+        <div>
+          <div class="brand-name">
+            <span>NovaPOS Retail Suite</span>
+            <span class="tag-p2">PROJECT 2 ĐỘC LẬP</span>
+          </div>
+          <div class="brand-desc">Phần mềm Bán lẻ &amp; Đại lý B2B — Tái sử dụng 100% hộp đen 8 tệp .DLL (0% mã nguồn Project 1)</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill-status" role="status" aria-atomic="true">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span id="pos-runtime-text">Đang nạp 8 .DLL...</span>
+        </span>
+        <a class="btn btn-ghost" id="back-app1-link" href="https://saori-hara-create.github.io/demo_cauphan/">
+          <span>← Project 1 (COP Studio)</span>
+        </a>
       </div>
     </div>
 
-    <div class="header-actions">
-      <span class="pill-status" role="status" aria-atomic="true">
-        <span class="dot-live" aria-hidden="true"></span>
-        <span id="pos-runtime-text">Đang nạp 8 .DLL...</span>
-      </span>
-      <a class="btn btn-ghost btn-sm" id="back-app1-link" href="https://saori-hara-create.github.io/demo_cauphan/">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-        <span>Project 1 (COP Studio)</span>
-      </a>
-    </div>
+    <nav class="module-tabs" role="tablist" aria-label="Phân hệ NovaPOS">
+      <button id="mtab-pos" class="mtab active" role="tab" aria-selected="true" onclick="switchView('pos')">
+        <span>1. Quầy Bán Hàng (POS)</span>
+        <span class="mtab-count" id="tab-stock-count">9 SP</span>
+      </button>
+      <button id="mtab-bulk" class="mtab" role="tab" aria-selected="false" onclick="switchView('bulk')">
+        <span>2. Báo Giá Sỉ Hàng Loạt (B2B)</span>
+        <span class="mtab-count">4 Đại lý</span>
+      </button>
+      <button id="mtab-history" class="mtab" role="tab" aria-selected="false" onclick="switchView('history')">
+        <span>3. Lịch Sử Hóa Đơn &amp; Kết Ca</span>
+        <span class="mtab-count" id="tab-history-count">0 HĐ</span>
+      </button>
+      <button id="mtab-plugins" class="mtab" role="tab" aria-selected="false" onclick="switchView('plugins')">
+        <span>4. Quản Lý 8 .DLL &amp; Dự Phòng Quầy</span>
+        <span class="mtab-count">8 .DLL</span>
+      </button>
+    </nav>
   </header>
 
-  <!-- 4-MODULE NAVIGATION -->
-  <nav class="module-nav" role="tablist" aria-label="Phân hệ NovaPOS">
-    <button id="tab-pos" class="mod-tab active" role="tab" aria-selected="true" onclick="switchMod('pos')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 12h12"/><path d="M6 16h8"/></svg>
-      <span>1. Quầy Bán Hàng (POS)</span>
-    </button>
-    <button id="tab-bulk" class="mod-tab" role="tab" aria-selected="false" onclick="switchMod('bulk')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-      <span>2. Báo Giá Sỉ B2B Hàng Loạt</span>
-      <span class="mod-count">4 Đại lý</span>
-    </button>
-    <button id="tab-history" class="mod-tab" role="tab" aria-selected="false" onclick="switchMod('history')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span>3. Lịch Sử Ca &amp; Kiểm Toán</span>
-      <span class="mod-count" id="nav-history-count">2</span>
-    </button>
-    <button id="tab-plugins" class="mod-tab" role="tab" aria-selected="false" onclick="switchMod('plugins')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-      <span>4. Kho 8 .DLL &amp; Diễn Tập Dự Phòng</span>
-    </button>
-  </nav>
-
-  <main class="workspace">
-    <!-- ==================== MODULE 1: POS REGISTER ==================== -->
-    <section id="mod-pos" class="mod-panel active" role="tabpanel">
+  <main class="main-wrap">
+    <!-- ================================================================
+         TAB 1: QUẦY BÁN HÀNG POS
+         ================================================================ -->
+    <section id="view-pos" class="view-panel active">
       <div class="pos-layout">
+        <!-- LEFT: 9-PRODUCT CATALOG -->
         <div>
-          <div class="card">
+          <div class="card" style="padding:15px 16px;">
             <div class="search-row">
               <div class="search-wrap">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="pos-search" class="search-input" type="search" placeholder="Tìm sản phẩm hoặc gõ mã SKU (vd: SSD-1TB) rồi nhấn Enter để thêm nhanh..." oninput="renderCatalog()" onkeydown="handleQuickScan(event)" />
+                <input id="pos-search" class="search-input" type="search" placeholder="Quét mã SKU (VD: SSD-1TB, nhấn Enter để thêm nhanh) hoặc tìm tên sản phẩm..." oninput="renderCatalog()" onkeydown="if(event.key==='Enter') quickScanAdd()" />
               </div>
-              <button class="btn btn-emerald btn-sm" onclick="resetSampleCart()">Nạp giỏ Đại lý mẫu</button>
+              <button class="btn btn-emerald" onclick="resetSampleCart()">Nạp giỏ mẫu</button>
+              <button class="btn btn-ghost" onclick="holdCurrentBill()">Treo hóa đơn</button>
             </div>
             <div class="cat-pills">
               <button class="cat-pill active" onclick="setCategory('ALL', this)">Tất cả (9)</button>
@@ -410,16 +440,15 @@
               <button class="cat-pill" onclick="setCategory('Phụ kiện', this)">Phụ kiện</button>
             </div>
           </div>
+
           <div class="product-grid" id="product-grid"></div>
         </div>
 
+        <!-- RIGHT: CHECKOUT REGISTER -->
         <aside class="register-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1.5px solid var(--border-neutral);">
             <h2 style="font-family:var(--font-head);font-size:16px;color:var(--ink);">Phiếu Thu Ngân POS</h2>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button class="btn btn-ghost btn-sm" onclick="holdCurrentBill()" title="Lưu tạm đơn hiện tại để phục vụ khách sau">Treo đơn</button>
-              <span class="badge badge-green" id="cart-badge">3 SP</span>
-            </div>
+            <span class="badge b-green" id="cart-badge">0 sản phẩm</span>
           </div>
 
           <div id="held-bills-strip" class="held-strip"></div>
@@ -430,7 +459,7 @@
               <input id="pos-customer" value="Đại lý Công nghệ Thái Nguyên" />
             </div>
             <div class="field">
-              <label for="pos-tier">Hạng thẻ thành viên</label>
+              <label for="pos-tier">Hạng thành viên</label>
               <select id="pos-tier" onchange="refreshQuotes()">
                 <option value="Regular">Regular (Khách lẻ)</option>
                 <option value="Silver">Silver (Bạc - 5%)</option>
@@ -442,7 +471,7 @@
 
           <div class="form-2">
             <div class="field">
-              <label for="pos-province">Khu vực giao hàng</label>
+              <label for="pos-province">Khu vực giao</label>
               <select id="pos-province" onchange="refreshQuotes()">
                 <option value="Thái Nguyên" selected>Thái Nguyên</option>
                 <option value="Hà Nội">Hà Nội</option>
@@ -451,13 +480,13 @@
               </select>
             </div>
             <div class="field">
-              <label for="pos-voucher">Mã ưu đãi (COP10 / COP50K)</label>
+              <label for="pos-voucher">Mã ưu đãi</label>
               <input id="pos-voucher" value="COP10" oninput="refreshQuotes()" />
             </div>
           </div>
 
           <div class="dll-wiring-box">
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--primary-hover);margin-bottom:6px;">Cấu phần .DLL hộp đen đang gắn vào quầy</div>
+            <div style="font-size:11px;font-weight:800;color:var(--primary-hover);text-transform:uppercase;margin-bottom:6px;">Cấu phần .DLL hộp đen đang gắn vào quầy</div>
             <div class="form-2" style="margin-bottom:6px;">
               <div class="field">
                 <label for="dll-pricing">Định giá (.DLL)</label>
@@ -486,49 +515,56 @@
           <div class="cart-items" id="cart-items"></div>
           <div class="quote-compare" id="quote-compare"></div>
 
-          <div class="form-2" style="align-items:end;margin-bottom:12px;">
+          <div class="form-2" style="margin-bottom:12px;">
             <div class="field">
-              <label for="cash-given">Khách đưa (tính tiền thừa nhanh)</label>
-              <input id="cash-given" type="number" step="50000" value="15000000" oninput="updateChangeDisplay()" />
+              <label for="cash-given">Khách đưa tiền mặt (VNĐ)</label>
+              <input id="cash-given" type="number" step="100000" value="15000000" oninput="updateChangeDisplay()" />
             </div>
-            <div style="background:var(--surface-muted);border:1px solid var(--border);border-radius:8px;padding:7px 10px;min-height:36px;">
-              <div style="font-size:10.5px;color:var(--ink-muted);font-weight:700;">TIỀN THỪA TRẢ KHÁCH</div>
-              <div id="cash-change-val" style="font-family:var(--font-head);font-weight:700;color:var(--primary-hover);">0đ</div>
+            <div class="field">
+              <label>Tiền thừa trả khách</label>
+              <div id="cash-change-box" style="min-height:36px;padding:7px 10px;border-radius:8px;background:var(--primary-soft);color:var(--ink);font-family:var(--font-head);font-weight:700;">0đ</div>
             </div>
           </div>
 
-          <button class="btn btn-cta" style="width:100%;" onclick="checkoutPos()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <button class="btn btn-cta" style="width:100%;" onclick="checkoutAndOpenReceipt()">
             <span>THANH TOÁN &amp; IN HÓA ĐƠN POS</span>
           </button>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== MODULE 2: B2B BULK QUOTE MATRIX ==================== -->
-    <section id="mod-bulk" class="mod-panel" role="tabpanel">
-      <div class="kpi-grid" id="bulk-kpis"></div>
+    <!-- ================================================================
+         TAB 2: BÁO GIÁ SỈ HÀNG LOẠT (B2B BULK QUOTE MATRIX)
+         ================================================================ -->
+    <section id="view-bulk" class="view-panel">
+      <div class="kpi-4" id="bulk-kpis">
+        <div class="kpi-box"><div class="kpi-lbl">Số đơn B2B xử lý</div><div class="kpi-num" id="bk-count">4 đơn</div><div class="kpi-sub">Chạy đồng thời qua ma trận .DLL</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Tổng giá Standard.dll</div><div class="kpi-num" id="bk-std">0đ</div><div class="kpi-sub">Chưa áp dụng chiết khấu bậc thang</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Tổng giá tối ưu VIP</div><div class="kpi-num" style="color:var(--primary-hover);" id="bk-best">0đ</div><div class="kpi-sub">Kết hợp TieredVip + Ship rẻ nhất</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Tổng tiết kiệm cho Đại lý</div><div class="kpi-num" style="color:var(--accent);" id="bk-save">0đ</div><div class="kpi-sub">Tự động chọn tổ hợp .DLL tối ưu</div></div>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Báo Giá Sỉ Hàng Loạt B2B — Ma trận 2 Pricing .DLL × 2 Shipping .DLL</h2>
-            <div class="card-sub">Tự động chạy toàn bộ lô đơn hàng đại lý qua các cấu phần hộp đen để chọn tổ hợp giá + cước vận chuyển tối ưu nhất</div>
+            <h2>Ma trận Báo giá Sỉ Hàng loạt (Tái sử dụng 2 Pricing .DLL × 2 Shipping .DLL)</h2>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Hệ thống tự động chạy từng đơn hàng đại lý qua 3 tổ hợp cấu phần khác nhau để tìm phương án giá &amp; cước vận chuyển rẻ nhất</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-emerald btn-sm" onclick="runBulkQuote()">Chạy lại Ma trận 8 .DLL</button>
-            <button class="btn btn-ghost btn-sm" onclick="exportBulkCsv()">Xuất Excel (.CSV)</button>
+            <button class="btn btn-emerald" onclick="runBulkQuote()">Chạy Báo Giá Ma Trận (8 .DLL)</button>
+            <button class="btn btn-ghost" onclick="exportBulkCsv()">Xuất Excel (.CSV)</button>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Mã Lô / Đại lý</th>
-                <th>Hạng &amp; Khu vực</th>
+                <th>Mã B2B &amp; Đại lý</th>
+                <th>Hạng / Khu vực</th>
                 <th>Tạm tính</th>
-                <th>Standard.dll + GHN</th>
-                <th>TieredVip.dll + GHN</th>
-                <th>TieredVip.dll + Internal</th>
+                <th>Standard + GHN</th>
+                <th>TieredVip + GHN</th>
+                <th>TieredVip + Internal</th>
                 <th>Phương án Tối ưu</th>
                 <th>Tiết kiệm</th>
               </tr>
@@ -539,16 +575,24 @@
       </div>
     </section>
 
-    <!-- ==================== MODULE 3: SHIFT HISTORY & AUDIT ==================== -->
-    <section id="mod-history" class="mod-panel" role="tabpanel">
-      <div class="kpi-grid" id="shift-kpis"></div>
+    <!-- ================================================================
+         TAB 3: LỊCH SỬ HÓA ĐƠN & KẾT CA (AUDIT COMPONENT REUSE)
+         ================================================================ -->
+    <section id="view-history" class="view-panel">
+      <div class="kpi-4">
+        <div class="kpi-box"><div class="kpi-lbl">Doanh thu Ca hiện tại</div><div class="kpi-num" style="color:var(--primary-hover);" id="sh-rev">0đ</div><div class="kpi-sub">Tổng thực thu các hóa đơn hoàn tất</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Số hóa đơn đã chốt</div><div class="kpi-num" id="sh-cnt">0</div><div class="kpi-sub">Lưu vết bởi EventLogger.dll</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Thuế VAT 8% thu hộ</div><div class="kpi-num" id="sh-vat">0đ</div><div class="kpi-sub">Tính bởi Component.Tax.VietnamVat.dll</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Tổng chiết khấu VIP</div><div class="kpi-num" style="color:var(--accent);" id="sh-disc">0đ</div><div class="kpi-sub">Ưu đãi khách hàng &amp; voucher</div></div>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Lịch Sử Hóa Đơn Ca Làm Việc &amp; Nhật Ký Kiểm Toán (EventLogger.dll)</h2>
-            <div class="card-sub">Mỗi giao dịch lưu bất biến mã kiểm toán <code class="mono">AUD-...</code> và chuỗi 5 tệp <code class="mono">.dll</code> đã thực thi</div>
+            <h2>Lịch sử Hóa đơn POS &amp; Nhật ký Kiểm toán Ca (Component.Audit.EventLogger.dll)</h2>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Xem lại hóa đơn nhiệt, xử lý hoàn trả (tự cộng lại tồn kho) hoặc xuất báo cáo kết ca .CSV</div>
           </div>
-          <button class="btn btn-ghost btn-sm" onclick="exportShiftCsv()">Xuất Báo cáo Kết ca (.CSV)</button>
+          <button class="btn btn-ghost" onclick="exportShiftCsv()">Xuất Báo cáo Kết ca (.CSV)</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -556,10 +600,10 @@
               <tr>
                 <th>Mã HĐ &amp; Giờ</th>
                 <th>Khách hàng</th>
-                <th>Chiết khấu / VAT 8%</th>
-                <th>Tổng thanh toán</th>
                 <th>Thanh toán &amp; Audit</th>
-                <th>Chuỗi .DLL sử dụng</th>
+                <th>Chuỗi .DLL đã dùng</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
                 <th>Thao tác</th>
               </tr>
             </thead>
@@ -569,22 +613,24 @@
       </div>
     </section>
 
-    <!-- ==================== MODULE 4: PLUGINS & FAILOVER DRILL ==================== -->
-    <section id="mod-plugins" class="mod-panel" role="tabpanel">
+    <!-- ================================================================
+         TAB 4: QUẢN LÝ 8 .DLL TÁI SỬ DỤNG & KIỂM THỬ DỰ PHÒNG QUẦY POS
+         ================================================================ -->
+    <section id="view-plugins" class="view-panel">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Diễn Tập Cô Lập Lỗi &amp; Chuyển Nóng Dự Phòng Tại Quầy POS (Failover Drill)</h2>
-            <div class="card-sub">Kiểm chứng Nguyên lý An toàn (Bài 7) &amp; Blame Analysis ngay trên ứng dụng POS thứ 2 khi cổng ngân hàng gặp sự cố</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-danger btn-sm" onclick="runPosFailoverFault()">1. Giả lập mất kết nối VietQR.dll tại quầy</button>
-            <button class="btn btn-emerald btn-sm" onclick="runPosFailoverRecover()">2. Chuyển nóng sang EWallet.dll &amp; Bán tiếp</button>
+            <h2>Diễn tập Dự phòng Sự cố Quầy POS (Failover &amp; Blame Analysis)</h2>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Kiểm chứng khả năng cô lập lỗi cổng thanh toán tại quầy thu ngân và chuyển nóng sang ví dự phòng mà không kẹt hàng</div>
           </div>
         </div>
-        <div id="failover-output">
-          <div style="padding:18px;text-align:center;background:var(--surface-muted);border:1px dashed var(--border);border-radius:12px;color:var(--ink-muted);">
-            Nhấn <strong>"1. Giả lập mất kết nối VietQR.dll tại quầy"</strong> để xem Container cô lập đúng tệp <code class="mono">Component.Payment.VietQR.dll</code> mà không làm treo máy POS.
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn btn-danger" onclick="runPosFailoverFault()">1. Giả lập mất kết nối cổng VietQR.dll tại quầy</button>
+          <button class="btn btn-emerald" onclick="runPosFailoverRecover()">2. Chuyển nóng (Hot-Swap) sang EWallet.dll &amp; Thanh toán lại</button>
+        </div>
+        <div id="pos-failover-output">
+          <div style="padding:14px;border-radius:10px;background:var(--surface-muted);border:1px dashed var(--border);color:var(--ink-muted);font-size:13px;">
+            Nhấn nút số 1 để mô phỏng cổng VietQR bị quá hạn phản hồi (&gt; 3000ms), xem <code class="mono">COP.Container.dll</code> bắt lỗi tại ranh giới hộp đen rồi chuyển nóng sang <code class="mono">Component.Payment.EWallet.dll</code>.
           </div>
         </div>
       </div>
@@ -592,30 +638,31 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Chứng Minh Tái Sử Dụng Nhị Phân Hộp Đen (NovaPOS.Web.csproj → /libs &amp; /plugins)</h2>
-            <div class="card-sub">Project 2 hoàn toàn độc lập: 0 dòng mã nguồn C# của 8 cấu phần, chỉ nạp tệp nhị phân biên dịch sẵn</div>
+            <h2>Bằng chứng Kiến trúc: NovaPOS.sln Tái sử dụng 100% Nhị phân Hộp đen</h2>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Trích xuất từ tệp dự án NovaPOS.Web.csproj — 0% mã nguồn .cs từ Project 1, chỉ nạp trực tiếp tệp .dll đã biên dịch</div>
           </div>
-          <span class="badge badge-green">8 / 8 .DLL Đạt chuẩn CBSE</span>
+          <span class="badge b-green">0 ProjectReference · 8 Binary .DLL</span>
         </div>
 
-        <pre class="code-snippet" style="margin-bottom:16px;">&lt;!-- Trích NovaPOS_Project2/NovaPOS.Web/NovaPOS.Web.csproj (0 &lt;ProjectReference&gt; tới Project 1) --&gt;
+        <pre class="code-proof">&lt;!-- NovaPOS_Project2/NovaPOS.Web/NovaPOS.Web.csproj --&gt;
 &lt;ItemGroup&gt;
   &lt;Reference Include="COP.Contracts"&gt;&lt;HintPath&gt;..\libs\COP.Contracts.dll&lt;/HintPath&gt;&lt;/Reference&gt;
   &lt;Reference Include="COP.Container"&gt;&lt;HintPath&gt;..\libs\COP.Container.dll&lt;/HintPath&gt;&lt;/Reference&gt;
-&lt;/ItemGroup&gt;</pre>
+&lt;/ItemGroup&gt;
+// Program.cs: new ComponentContainer(Path.Combine(projectRoot, "plugins")).DiscoverAndVerifyAssemblies();</pre>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Tệp Nhị phân (.DLL)</th>
-                <th>Khe cắm &amp; Hợp đồng Provided (○─)</th>
-                <th>Phụ thuộc Required ()─)</th>
+                <th>Khe cắm</th>
+                <th>Provided (○─) / Required ()─)</th>
                 <th>PE Metadata Token</th>
                 <th>Vai trò trong NovaPOS</th>
               </tr>
             </thead>
-            <tbody id="plugins-tbody"></tbody>
+            <tbody id="plugin-table-body"></tbody>
           </table>
         </div>
       </div>
@@ -625,11 +672,11 @@
   <!-- THERMAL RECEIPT MODAL -->
   <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeReceipt()">
     <div class="receipt-modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 style="font-family:var(--font-head);font-size:17px;color:var(--ink);">Hóa Đơn Nhiệt POS</h2>
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-family:var(--font-head);font-size:16.5px;color:var(--ink);">Hóa đơn Nhiệt POS</h2>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-emerald btn-sm" onclick="window.print()">In Hóa Đơn</button>
-          <button class="btn btn-ghost btn-sm" onclick="closeReceipt()">Đóng</button>
+          <button class="btn btn-emerald" style="min-height:34px;padding:5px 12px;" onclick="window.print()">In Hóa đơn</button>
+          <button class="btn btn-ghost" style="min-height:34px;padding:5px 10px;" onclick="closeReceipt()">Đóng</button>
         </div>
       </div>
       <div id="receipt-modal-body"></div>
@@ -643,38 +690,38 @@
       { sku: 'MON-27Q', name: 'Màn hình 27" 2K IPS 100Hz', unitPrice: 5400000, weightKg: 4.80, category: 'Hiển thị', specs: 'QHD 2560×1440 · 99% sRGB', stock: 22, icon: 'monitor' },
       { sku: 'MON-34UW', name: 'Màn hình Cong 34" UltraWide', unitPrice: 8900000, weightKg: 6.40, category: 'Hiển thị', specs: 'UWQHD 144Hz · USB-C 65W', stock: 9, icon: 'monitor' },
       { sku: 'RAM-32G', name: 'Kit RAM DDR5 32GB 5600MHz', unitPrice: 2650000, weightKg: 0.25, category: 'Linh kiện', specs: 'Dual-Channel 2×16GB · CL36', stock: 35, icon: 'chip' },
-      { sku: 'SSD-1TB', name: 'Ổ cứng NVMe Gen4 1TB', unitPrice: 1850000, weightKg: 0.40, category: 'Lưu trữ', specs: 'Đọc 7400MB/s · Tản nhôm', stock: 40, icon: 'drive' },
+      { sku: 'SSD-1TB', name: 'Ổ cứng NVMe Gen4 1TB', unitPrice: 1850000, weightKg: 0.40, category: 'Lưu trữ', specs: 'Đọc 7400MB/s · Tản nhiệt nhôm', stock: 40, icon: 'drive' },
       { sku: 'SSD-2TB', name: 'Ổ cứng Di động SSD 2TB', unitPrice: 3450000, weightKg: 0.30, category: 'Lưu trữ', specs: 'USB 3.2 Gen2x2 · IP65', stock: 19, icon: 'drive' },
       { sku: 'KB-MECH', name: 'Bàn phím cơ không dây 75%', unitPrice: 1150000, weightKg: 1.20, category: 'Phụ kiện', specs: 'Hot-Swap · 3 Mode · 4000mAh', stock: 28, icon: 'keyboard' },
-      { sku: 'MOU-PRO', name: 'Chuột Ergonomic Pro 8K', unitPrice: 890000, weightKg: 0.20, category: 'Phụ kiện', specs: 'Siêu nhẹ 58g · 2.4GHz', stock: 46, icon: 'mouse' }
+      { sku: 'MOU-PRO', name: 'Chuột Ergonomic Pro 8K', unitPrice: 890000, weightKg: 0.20, category: 'Phụ kiện', specs: 'Siêu nhẹ 58g · USB-C / 2.4GHz', stock: 46, icon: 'mouse' }
     ];
 
     const PLUGIN_META = [
-      { file: 'Component.Tax.VietnamVat.dll', size: '5.5 KB', slot: 'Tax', provided: 'ITaxRuleProvider', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Tính VAT 8% cho mọi hóa đơn POS & báo cáo thuế ca' },
-      { file: 'Component.Pricing.Standard.dll', size: '7.0 KB', slot: 'Pricing', provided: 'IPricingComponent', required: 'ITaxRuleProvider', token: '0x02000002 / 0x06000001', role: 'Định giá bán lẻ tiêu chuẩn + đối chiếu báo giá sỉ' },
-      { file: 'Component.Pricing.TieredVip.dll', size: '7.5 KB', slot: 'Pricing', provided: 'IPricingComponent', required: 'ITaxRuleProvider', token: '0x02000002 / 0x06000001', role: 'Chiết khấu đại lý Silver/Gold/Platinum + Voucher COP10' },
-      { file: 'Component.Shipping.GhnAdapter.dll', size: '7.5 KB', slot: 'Shipping', provided: 'IShippingComponent', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Tính cước giao hàng COTS GHN (miễn phí đơn >= 2tr)' },
-      { file: 'Component.Shipping.InternalExpress.dll', size: '7.0 KB', slot: 'Shipping', provided: 'IShippingComponent', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Giao nhanh nội bộ theo tỉnh/kg để so sánh chi phí' },
-      { file: 'Component.Payment.VietQR.dll', size: '6.5 KB', slot: 'Payment', provided: 'IPaymentComponent', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Thanh toán chuyển khoản QR Napas247 tại quầy' },
-      { file: 'Component.Payment.EWallet.dll', size: '6.5 KB', slot: 'Payment', provided: 'IPaymentComponent', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Thanh toán Ví SmartPay & kênh dự phòng khi VietQR lỗi' },
-      { file: 'Component.Audit.EventLogger.dll', size: '6.5 KB', slot: 'Audit', provided: 'IAuditComponent', required: 'Không', token: '0x02000002 / 0x06000001', role: 'Ghi nhật ký kiểm toán ca làm việc & truy vết .DLL' }
+      { file: 'Component.Tax.VietnamVat.dll', slot: 'Tax', prov: 'ITaxRuleProvider', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Tính thuế GTGT 8% thu hộ cho mọi hóa đơn POS & báo cáo kết ca' },
+      { file: 'Component.Pricing.Standard.dll', slot: 'Pricing', prov: 'IPricingComponent', req: 'ITaxRuleProvider', tok: '0x02000002 / 0x06000001', role: 'Báo giá bán lẻ niêm yết & đối chiếu giá gốc tại quầy' },
+      { file: 'Component.Pricing.TieredVip.dll', slot: 'Pricing', prov: 'IPricingComponent', req: 'ITaxRuleProvider', tok: '0x02000002 / 0x06000001', role: 'Tính chiết khấu đại lý Silver/Gold/Platinum + mã COP10' },
+      { file: 'Component.Shipping.GhnAdapter.dll', slot: 'Shipping', prov: 'IShippingComponent', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Bọc COTS Giao Hàng Nhanh (miễn phí đơn >= 2tr) cho đơn giao tận nơi' },
+      { file: 'Component.Shipping.InternalExpress.dll', slot: 'Shipping', prov: 'IShippingComponent', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Tính cước xe giao hàng nội bộ cửa hàng theo kg & tỉnh thành' },
+      { file: 'Component.Payment.VietQR.dll', slot: 'Payment', prov: 'IPaymentComponent', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Sinh mã chuyển khoản VietQR Napas247 trên hóa đơn nhiệt' },
+      { file: 'Component.Payment.EWallet.dll', slot: 'Payment', prov: 'IPaymentComponent', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Cổng Ví điện tử SmartPay ký số HMAC & dự phòng khi VietQR sự cố' },
+      { file: 'Component.Audit.EventLogger.dll', slot: 'Audit', prov: 'IAuditComponent', req: 'Độc lập', tok: '0x02000002 / 0x06000001', role: 'Ghi nhật ký kiểm toán bất biến cho Tab Lịch sử & Báo cáo Kết ca' }
+    ];
+
+    const B2B_SAMPLE_BATCH = [
+      { orderCode: 'B2B-TN01', customerName: 'Đại lý Minh Khang (Thái Nguyên)', tier: 'Gold', province: 'Thái Nguyên', voucherCode: 'COP10', items: [{ sku: 'MON-27Q', productName: 'Màn hình 27" 2K', unitPrice: 5400000, quantity: 5, weightKg: 4.8 }] },
+      { orderCode: 'B2B-HN02', customerName: 'Công ty TechCore (Hà Nội)', tier: 'Platinum', province: 'Hà Nội', voucherCode: 'COP10', items: [{ sku: 'LAP-THINK', productName: 'ThinkPad X1', unitPrice: 28500000, quantity: 2, weightKg: 1.15 }, { sku: 'RAM-32G', productName: 'RAM DDR5 32GB', unitPrice: 2650000, quantity: 4, weightKg: 0.25 }] },
+      { orderCode: 'B2B-DN03', customerName: 'Siêu thị Số Miền Trung (Đà Nẵng)', tier: 'Silver', province: 'Đà Nẵng', voucherCode: 'COP10', items: [{ sku: 'SSD-1TB', productName: 'SSD NVMe 1TB', unitPrice: 1850000, quantity: 6, weightKg: 0.4 }, { sku: 'KB-MECH', productName: 'Phím cơ 75%', unitPrice: 1150000, quantity: 5, weightKg: 1.2 }] },
+      { orderCode: 'B2B-SG04', customerName: 'Cửa hàng Tin học Sài Gòn', tier: 'Regular', province: 'TP. Hồ Chí Minh', voucherCode: 'COP50K', items: [{ sku: 'MOU-PRO', productName: 'Chuột Ergonomic 8K', unitPrice: 890000, quantity: 2, weightKg: 0.2 }] }
     ];
 
     const PRODUCT_SVGS = {
-      laptop: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
-      monitor: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
-      chip: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
-      drive: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
-      keyboard: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M7 16h10"/></svg>',
-      mouse: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg>'
+      laptop: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+      monitor: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
+      chip: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+      drive: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+      keyboard: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M7 16h10"/></svg>',
+      mouse: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg>'
     };
-
-    const B2B_BATCH = [
-      { orderCode: 'B2B-TN01', customerName: 'Đại lý ICTU Thái Nguyên', tier: 'Gold', province: 'Thái Nguyên', voucherCode: 'COP10', items: [{ sku: 'MON-27Q', productName: 'Màn hình 27" 2K', unitPrice: 5400000, quantity: 4, weightKg: 4.8 }, { sku: 'SSD-1TB', productName: 'SSD NVMe 1TB', unitPrice: 1850000, quantity: 6, weightKg: 0.4 }] },
-      { orderCode: 'B2B-HN02', customerName: 'Trung tâm Máy tính Hà Nội', tier: 'Platinum', province: 'Hà Nội', voucherCode: 'COP10', items: [{ sku: 'LAP-THINK', productName: 'ThinkPad X1', unitPrice: 28500000, quantity: 2, weightKg: 1.15 }, { sku: 'RAM-32G', productName: 'RAM DDR5 32GB', unitPrice: 2650000, quantity: 5, weightKg: 0.25 }] },
-      { orderCode: 'B2B-DN03', customerName: 'Showroom Miền Trung Đà Nẵng', tier: 'Silver', province: 'Đà Nẵng', voucherCode: 'COP10', items: [{ sku: 'KB-MECH', productName: 'Bàn phím cơ 75%', unitPrice: 1150000, quantity: 10, weightKg: 1.2 }, { sku: 'MOU-PRO', productName: 'Chuột Pro 8K', unitPrice: 890000, quantity: 10, weightKg: 0.2 }] },
-      { orderCode: 'B2B-SG04', customerName: 'Khách doanh nghiệp nhỏ TP.HCM', tier: 'Regular', province: 'TP. Hồ Chí Minh', voucherCode: 'COP50K', items: [{ sku: 'SSD-2TB', productName: 'SSD Di động 2TB', unitPrice: 3450000, quantity: 2, weightKg: 0.3 }] }
-    ];
 
     let isLiveApi = false;
     let activeCategory = 'ALL';
@@ -684,17 +731,16 @@
     let shiftHistory = [];
     let lastBulkResults = [];
     let currentGrandTotal = 0;
-    let auditSeq = 4001;
+    let auditSeq = 3001;
 
     function fmtVnd(n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; }
 
-    function switchMod(name) {
-      document.querySelectorAll('.mod-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.mod-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      document.getElementById('mod-' + name).classList.add('active');
-      const tab = document.getElementById('tab-' + name);
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
+    function switchView(name) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.mtab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      document.getElementById('view-' + name).classList.add('active');
+      const tab = document.getElementById('mtab-' + name);
+      tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
       if (name === 'bulk' && !lastBulkResults.length) runBulkQuote();
       if (name === 'history') renderShiftHistory();
     }
@@ -706,20 +752,13 @@
       renderCatalog();
     }
 
-    function handleQuickScan(e) {
-      if (e.key !== 'Enter') return;
-      const code = (e.target.value || '').trim().toUpperCase();
-      const hit = catalog.find(p => p.sku.toUpperCase() === code);
-      if (hit) {
-        addToCart(hit.sku);
-        e.target.value = '';
-        renderCatalog();
-      }
-    }
-
     function renderCatalog() {
       const q = (document.getElementById('pos-search').value || '').trim().toLowerCase();
-      const list = catalog.filter(p => (activeCategory === 'ALL' || p.category === activeCategory) && (!q || [p.sku, p.name, p.category, p.specs].join(' ').toLowerCase().includes(q)));
+      const list = catalog.filter(p => {
+        const okCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const okText = !q || [p.sku, p.name, p.category, p.specs].join(' ').toLowerCase().includes(q);
+        return okCat && okText;
+      });
       document.getElementById('product-grid').innerHTML = list.map(p => `
         <article class="prod-card">
           <div class="prod-visual" aria-hidden="true">
@@ -729,14 +768,25 @@
           </div>
           <div>
             <h3 class="prod-title">${p.name}</h3>
-            <div class="prod-specs"><code class="mono">${p.sku}</code> · ${p.specs}</div>
+            <div class="prod-specs"><code class="mono" style="font-size:10.5px;">${p.sku}</code> · ${p.specs}</div>
           </div>
           <div class="prod-bottom">
             <span class="prod-price">${fmtVnd(p.unitPrice)}</span>
-            <button class="btn-add" onclick="addToCart('${p.sku}')" ${p.stock <= 0 ? 'disabled' : ''}>+ Thêm</button>
+            <button class="btn-add" onclick="addToCart('${p.sku}')" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock > 0 ? '+ Thêm' : 'Hết hàng'}</button>
           </div>
         </article>
       `).join('');
+    }
+
+    function quickScanAdd() {
+      const input = document.getElementById('pos-search');
+      const val = (input.value || '').trim().toUpperCase();
+      const exact = catalog.find(p => p.sku.toUpperCase() === val);
+      if (exact) {
+        addToCart(exact.sku);
+        input.value = '';
+        renderCatalog();
+      }
     }
 
     function resetSampleCart() {
@@ -752,8 +802,11 @@
       const p = catalog.find(x => x.sku === sku);
       if (!p || p.stock <= 0) return;
       const found = cart.find(x => x.sku === sku);
-      if (found) found.quantity += 1;
-      else cart.push({ sku: p.sku, productName: p.name, unitPrice: p.unitPrice, quantity: 1, weightKg: p.weightKg });
+      if (found) {
+        if (found.quantity < p.stock) found.quantity += 1;
+      } else {
+        cart.push({ sku: p.sku, productName: p.name, unitPrice: p.unitPrice, quantity: 1, weightKg: p.weightKg });
+      }
       renderCart();
       refreshQuotes();
     }
@@ -781,6 +834,7 @@
 
     function resumeHeldBill(idx) {
       const b = heldBills.splice(idx, 1)[0];
+      if (!b) return;
       document.getElementById('pos-customer').value = b.customer;
       document.getElementById('pos-tier').value = b.tier;
       cart = b.items;
@@ -790,17 +844,21 @@
     }
 
     function renderHeldBills() {
-      document.getElementById('held-bills-strip').innerHTML = heldBills.map((b, i) =>
-        `<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent-hover);" onclick="resumeHeldBill(${i})">Gọi lại ${b.id} (${b.items.length} SP)</button>`
-      ).join('');
+      const box = document.getElementById('held-bills-strip');
+      if (!heldBills.length) { box.innerHTML = ''; return; }
+      box.innerHTML = heldBills.map((b, i) => `
+        <button class="badge b-orange" style="border:none;" onclick="resumeHeldBill(${i})">
+          Mở lại ${b.id} (${b.items.reduce((s,x)=>s+x.quantity,0)} SP)
+        </button>
+      `).join('');
     }
 
     function renderCart() {
       const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
-      document.getElementById('cart-badge').textContent = `${totalQty} SP`;
+      document.getElementById('cart-badge').textContent = `${totalQty} sản phẩm`;
       const box = document.getElementById('cart-items');
       if (!cart.length) {
-        box.innerHTML = '<div style="text-align:center;padding:16px;color:var(--ink-muted);background:#F8FAFC;border-radius:10px;">Giỏ hàng trống — Quét SKU hoặc bấm "+ Thêm".</div>';
+        box.innerHTML = '<div style="text-align:center;padding:16px;color:var(--ink-muted);background:#F8FAFC;border-radius:10px;font-size:12.5px;">Giỏ hàng trống — Nhấn "+ Thêm" hoặc quét mã SKU.</div>';
         return;
       }
       box.innerHTML = cart.map((item, idx) => `
@@ -811,7 +869,7 @@
           </div>
           <div style="display:inline-flex;align-items:center;gap:5px;">
             <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
-            <span style="min-width:18px;text-align:center;font-weight:800;">${item.quantity}</span>
+            <span style="min-width:16px;text-align:center;font-weight:800;">${item.quantity}</span>
             <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
           </div>
         </div>
@@ -830,8 +888,8 @@
         pricingComponentId: document.getElementById('dll-pricing').value,
         shippingComponentId: document.getElementById('dll-shipping').value,
         paymentComponentId: document.getElementById('dll-payment').value,
-        items: JSON.parse(JSON.stringify(cart)),
-        simulateFault
+        simulateFault,
+        items: cart
       };
     }
 
@@ -839,18 +897,19 @@
       const pid = forcePricing || dto.pricingComponentId || 'comp.pricing.tiered-vip';
       const sid = forceShipping || dto.shippingComponentId || 'comp.shipping.ghn-adapter';
       const payId = dto.paymentComponentId || 'comp.payment.vietqr';
+
       const subtotal = dto.items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
       const weightKg = dto.items.reduce((s, i) => s + i.weightKg * i.quantity, 0);
       const weightG = Math.round(weightKg * 1000);
       let discount = 0, policy = '';
       if (pid === 'comp.pricing.standard') {
-        if ((dto.voucherCode || '').toUpperCase() === 'COP50K' && subtotal >= 500000) { discount = 50000; policy = 'Standard + COP50K'; }
+        if (dto.voucherCode === 'COP50K' && subtotal >= 500000) { discount = 50000; policy = 'Standard + COP50K'; }
         else policy = 'Bán lẻ tiêu chuẩn';
       } else {
         const rates = { Regular: 0, Silver: 0.05, Gold: 0.10, Platinum: 0.15 };
         const r = rates[dto.tier] ?? 0;
         const tD = Math.round(subtotal * r);
-        const vD = (dto.voucherCode || '').toUpperCase() === 'COP10' ? Math.round(subtotal * 0.05) : 0;
+        const vD = dto.voucherCode === 'COP10' ? Math.round(subtotal * 0.05) : 0;
         discount = Math.min(tD + vD, Math.round(subtotal * 0.30));
         policy = `VIP ${dto.tier} (${Math.round(r*100)}%)` + (vD ? ' + COP10' : '');
       }
@@ -865,6 +924,23 @@
         ship = (isNorth ? 20000 : 35000) + Math.round(weightKg * 5000);
       }
       const total = subtotal - discount + tax + ship;
+
+      if (dto.simulateFault) {
+        return {
+          success: false,
+          blameReport: {
+            faultyComponentId: payId,
+            faultyAssemblyFile: payId === 'comp.payment.vietqr' ? 'Component.Payment.VietQR.dll' : 'Component.Payment.EWallet.dll',
+            typeMetadataTokenHex: '0x02000002',
+            methodMetadataTokenHex: '0x06000001',
+            violatedStage: 'Postcondition {Q} / Timeout',
+            violatedRule: 'BankGatewayLatency <= 3000ms && PaidAmount == totalPayable',
+            diagnosticMessage: 'Cổng đối soát ngân hàng VietQR phản hồi quá hạn (> 3000ms) tại quầy thu ngân.',
+            isolationAction: 'COP.Container.dll đã cô lập lỗi tại ranh giới hộp đen Component.Payment.VietQR.dll — Quầy POS vẫn hoạt động bình thường, sẵn sàng chuyển nóng sang EWallet.dll.'
+          }
+        };
+      }
+
       const isQr = payId === 'comp.payment.vietqr';
       const rnd = Math.random().toString(16).substring(2, 8).toUpperCase();
       auditSeq += 1;
@@ -880,16 +956,23 @@
 
     function updateChangeDisplay() {
       const given = Number(document.getElementById('cash-given').value || 0);
-      const diff = given - currentGrandTotal;
-      const el = document.getElementById('cash-change-val');
-      if (diff >= 0) { el.textContent = fmtVnd(diff); el.style.color = 'var(--primary-hover)'; }
-      else { el.textContent = 'Thiếu ' + fmtVnd(Math.abs(diff)); el.style.color = 'var(--danger)'; }
+      const change = given - currentGrandTotal;
+      const box = document.getElementById('cash-change-box');
+      if (change >= 0) {
+        box.style.background = 'var(--primary-soft)';
+        box.style.color = 'var(--ink)';
+        box.textContent = fmtVnd(change);
+      } else {
+        box.style.background = 'var(--danger-soft)';
+        box.style.color = '#991B1B';
+        box.textContent = 'Thiếu ' + fmtVnd(Math.abs(change));
+      }
     }
 
     async function refreshQuotes() {
       const box = document.getElementById('quote-compare');
       if (!cart.length) { box.innerHTML = ''; currentGrandTotal = 0; updateChangeDisplay(); return; }
-      const dto = buildRequest();
+      const dto = buildRequest(false);
       let std, vip, savings;
       if (isLiveApi) {
         const res = await fetch('/api/pos/quote-compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
@@ -905,64 +988,22 @@
       const vipBest = vip.grandTotal <= std.grandTotal;
       box.innerHTML = `
         <div class="q-tile ${!vipBest ? 'winner' : ''}">
-          <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;">Standard.dll</div>
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">Standard.dll</div>
           <div class="q-val">${fmtVnd(std.grandTotal)}</div>
-          <div style="font-size:11px;color:var(--ink-muted);">Giảm -${fmtVnd(std.pricing.discountAmount)} · VAT ${fmtVnd(std.pricing.taxAmount)}</div>
+          <div style="font-size:11px;color:var(--ink-muted);">VAT 8%: ${fmtVnd(std.pricing.taxAmount)}</div>
         </div>
         <div class="q-tile ${vipBest ? 'winner' : ''}">
-          <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink);">TieredVip.dll ${savings > 0 ? '★ Tối ưu' : ''}</div>
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink);">TieredVip.dll ${savings > 0 ? '★ Tối ưu' : ''}</div>
           <div class="q-val">${fmtVnd(vip.grandTotal)}</div>
           <div style="font-size:11px;color:var(--ink-muted);">${savings > 0 ? 'Tiết kiệm ' + fmtVnd(savings) : 'Giảm -' + fmtVnd(vip.pricing.discountAmount)}</div>
         </div>
       `;
     }
 
-    async function checkoutPos() {
-      if (!cart.length) return;
-      const dto = buildRequest();
-      let exec, ts;
-      if (isLiveApi) {
-        const res = await fetch('/api/pos/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
-        const d = await res.json();
-        exec = d.execution; ts = d.receiptTimestamp;
-      } else {
-        exec = simExec(dto);
-        ts = new Date().toLocaleString('vi-VN');
-      }
-
-      // Trừ tồn kho thực tế
-      dto.items.forEach(item => {
-        const prod = catalog.find(p => p.sku === item.sku);
-        if (prod) prod.stock = Math.max(0, prod.stock - item.quantity);
-      });
-      renderCatalog();
-
-      const rec = {
-        orderCode: dto.orderCode,
-        timestamp: ts,
-        customerName: dto.customerName,
-        tier: dto.tier,
-        province: dto.province,
-        subtotal: exec.pricing.subtotal,
-        discountAmount: exec.pricing.discountAmount,
-        taxAmount: exec.pricing.taxAmount,
-        shippingFee: exec.shipping.shippingFee,
-        grandTotal: exec.grandTotal,
-        paymentChannel: exec.payment.channelName,
-        transactionId: exec.payment.transactionId,
-        auditId: exec.audit.auditId,
-        pricingDll: dto.pricingComponentId === 'comp.pricing.standard' ? 'Standard.dll' : 'TieredVip.dll',
-        shippingDll: dto.shippingComponentId === 'comp.shipping.internal' ? 'InternalExpress.dll' : 'GhnAdapter.dll',
-        paymentDll: dto.paymentComponentId === 'comp.payment.ewallet' ? 'EWallet.dll' : 'VietQR.dll',
-        status: 'HOAN_TAT',
-        items: dto.items
-      };
-      shiftHistory.unshift(rec);
-      document.getElementById('nav-history-count').textContent = shiftHistory.length;
-      openReceiptModal(rec);
-    }
-
     function openReceiptModal(rec) {
+      const pDll = rec.pricingId === 'comp.pricing.standard' ? 'Standard.dll' : 'TieredVip.dll';
+      const sDll = rec.shippingId === 'comp.shipping.internal' ? 'InternalExpress.dll' : 'GhnAdapter.dll';
+      const payDll = rec.paymentId === 'comp.payment.ewallet' ? 'EWallet.dll' : 'VietQR.dll';
       document.getElementById('receipt-modal-body').innerHTML = `
         <div class="thermal-paper">
           <div style="text-align:center;font-weight:700;font-size:13.5px;">NOVAPOS RETAIL SUITE</div>
@@ -975,40 +1016,66 @@
           ${rec.items.map(i => `<div class="t-row"><span>${i.quantity}× ${i.sku}</span><span>${fmtVnd(i.unitPrice * i.quantity)}</span></div>`).join('')}
           <hr class="t-hr" />
           <div class="t-row"><span>Tạm tính:</span><span>${fmtVnd(rec.subtotal)}</span></div>
-          <div class="t-row"><span>Chiết khấu (${rec.pricingDll}):</span><span>-${fmtVnd(rec.discountAmount)}</span></div>
+          <div class="t-row"><span>Chiết khấu (${pDll}):</span><span>-${fmtVnd(rec.discountAmount)}</span></div>
           <div class="t-row"><span>VAT 8% (VietnamVat.dll):</span><span>${fmtVnd(rec.taxAmount)}</span></div>
-          <div class="t-row"><span>Vận chuyển (${rec.shippingDll}):</span><span>${fmtVnd(rec.shippingFee)}</span></div>
+          <div class="t-row"><span>Vận chuyển (${sDll}):</span><span>${fmtVnd(rec.shippingFee)}</span></div>
           <hr class="t-hr" />
           <div class="t-row" style="font-size:15px;font-weight:700;color:#064E3B;"><span>TỔNG THANH TOÁN:</span><span>${fmtVnd(rec.grandTotal)}</span></div>
           <div class="t-row"><span>Thanh toán:</span><span>${rec.paymentChannel}</span></div>
           <div class="t-row"><span>Mã GD / Audit:</span><span>${rec.transactionId} / ${rec.auditId}</span></div>
-          <div class="qr-box">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#064E3B" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
-            </svg>
-            <div style="font-size:11px;line-height:1.4;">
-              <strong>Xác thực hộp đen thành công</strong><br/>
-              VietnamVat → ${rec.pricingDll} → ${rec.shippingDll} → ${rec.paymentDll} → EventLogger
-            </div>
-          </div>
+          <hr class="t-hr" />
+          <div style="font-size:10.5px;color:#334155;">Chuỗi .DLL: VietnamVat → ${pDll} → ${sDll} → ${payDll} → EventLogger</div>
         </div>
       `;
       document.getElementById('receipt-modal').classList.add('open');
     }
 
     function closeReceipt() { document.getElementById('receipt-modal').classList.remove('open'); }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReceipt(); });
 
-    // ==================== MODULE 2: BULK QUOTE ====================
+    async function checkoutAndOpenReceipt() {
+      if (!cart.length) return;
+      const dto = buildRequest(false);
+      let exec, ts;
+      if (isLiveApi) {
+        const res = await fetch('/api/pos/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+        const d = await res.json();
+        exec = d.execution; ts = d.receiptTimestamp;
+      } else {
+        exec = simExec(dto);
+        ts = new Date().toLocaleString('vi-VN');
+      }
+      if (!exec.success) return;
+
+      // Trừ tồn kho thực tế
+      dto.items.forEach(item => {
+        const p = catalog.find(x => x.sku === item.sku);
+        if (p) p.stock = Math.max(0, p.stock - item.quantity);
+      });
+
+      const rec = {
+        orderCode: dto.orderCode, timestamp: ts, customerName: dto.customerName, tier: dto.tier, province: dto.province,
+        subtotal: exec.pricing.subtotal, discountAmount: exec.pricing.discountAmount, taxAmount: exec.pricing.taxAmount,
+        shippingFee: exec.shipping.shippingFee, grandTotal: exec.grandTotal,
+        paymentChannel: exec.payment.channelName, transactionId: exec.payment.transactionId, auditId: exec.audit.auditId,
+        pricingId: dto.pricingComponentId, shippingId: dto.shippingComponentId, paymentId: dto.paymentComponentId,
+        status: 'HOAN_TAT', items: JSON.parse(JSON.stringify(dto.items))
+      };
+      shiftHistory.unshift(rec);
+      document.getElementById('tab-history-count').textContent = `${shiftHistory.length} HĐ`;
+      renderCatalog();
+      renderShiftHistory();
+      openReceiptModal(rec);
+    }
+
+    // ================= TAB 2: BULK B2B QUOTE MATRIX =================
     async function runBulkQuote() {
       let results = [];
       if (isLiveApi) {
-        const res = await fetch('/api/pos/bulk-quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(B2B_BATCH) });
+        const res = await fetch('/api/pos/bulk-quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(B2B_SAMPLE_BATCH) });
         const d = await res.json();
         results = d.results;
       } else {
-        results = B2B_BATCH.map(dto => {
+        results = B2B_SAMPLE_BATCH.map(dto => {
           const stdGhn = simExec(dto, 'comp.pricing.standard', 'comp.shipping.ghn-adapter');
           const vipGhn = simExec(dto, 'comp.pricing.tiered-vip', 'comp.shipping.ghn-adapter');
           const vipInt = simExec(dto, 'comp.pricing.tiered-vip', 'comp.shipping.internal');
@@ -1023,75 +1090,68 @@
         });
       }
       lastBulkResults = results;
-
       const sumStd = results.reduce((s, r) => s + r.standardTotal, 0);
       const sumBest = results.reduce((s, r) => s + r.bestTotal, 0);
-      const sumSave = sumStd - sumBest;
-
-      document.getElementById('bulk-kpis').innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Số Lô Đại lý B2B</div><div class="kpi-val">${results.length} Lô</div><div class="kpi-sub">Chạy song song 12 tổ hợp .DLL</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng Giá Tiêu Chuẩn</div><div class="kpi-val">${fmtVnd(sumStd)}</div><div class="kpi-sub">Component.Pricing.Standard.dll</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng Giá Tối Ưu VIP</div><div class="kpi-val" style="color:var(--primary-hover);">${fmtVnd(sumBest)}</div><div class="kpi-sub">TieredVip.dll + Vận chuyển tối ưu</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng Tiết Kiệm Cho Đại Lý</div><div class="kpi-val" style="color:var(--accent);">${fmtVnd(sumSave)}</div><div class="kpi-sub">Tự động hóa 100% qua hộp đen</div></div>
-      `;
+      document.getElementById('bk-count').textContent = `${results.length} đơn`;
+      document.getElementById('bk-std').textContent = fmtVnd(sumStd);
+      document.getElementById('bk-best').textContent = fmtVnd(sumBest);
+      document.getElementById('bk-save').textContent = fmtVnd(sumStd - sumBest);
 
       document.getElementById('bulk-tbody').innerHTML = results.map(r => `
         <tr>
           <td><strong>${r.customerName}</strong><br/><code class="mono">${r.orderCode}</code></td>
-          <td><span class="badge badge-sky">${r.tier}</span> · ${r.province}</td>
+          <td><span class="badge b-sky">${r.tier}</span><br/><small style="color:var(--ink-muted);">${r.province}</small></td>
           <td>${fmtVnd(r.subtotal)}</td>
           <td>${fmtVnd(r.standardTotal)}</td>
           <td><strong>${fmtVnd(r.vipGhnTotal)}</strong></td>
           <td>${fmtVnd(r.vipInternalTotal)}</td>
-          <td><span class="badge badge-green">${r.bestCarrier}</span></td>
-          <td style="font-weight:800;color:var(--primary-hover);">${fmtVnd(r.savings)}</td>
+          <td><span class="badge b-green">${r.bestCarrier}</span><br/><strong>${fmtVnd(r.bestTotal)}</strong></td>
+          <td style="color:var(--accent);font-weight:700;">-${fmtVnd(r.savings)}</td>
         </tr>
       `).join('');
     }
 
     function exportBulkCsv() {
       if (!lastBulkResults.length) return;
-      const header = 'MaLo,DaiLy,Hang,Tinh,TamTinh,GiaStandard,GiaVipGHN,GiaVipInternal,ToiUu,TietKiem\n';
-      const rows = lastBulkResults.map(r => `${r.orderCode},"${r.customerName}",${r.tier},"${r.province}",${r.subtotal},${r.standardTotal},${r.vipGhnTotal},${r.vipInternalTotal},${r.bestTotal},${r.savings}`).join('\n');
-      downloadCsv('NovaPOS_BaoGiaSi_B2B.csv', header + rows);
+      const lines = ['MaB2B,DaiLy,Hang,Tinh,TamTinh,Standard_GHN,VIP_GHN,VIP_Internal,ToiUu,TietKiem'];
+      lastBulkResults.forEach(r => lines.push(`"${r.orderCode}","${r.customerName}","${r.tier}","${r.province}",${r.subtotal},${r.standardTotal},${r.vipGhnTotal},${r.vipInternalTotal},${r.bestTotal},${r.savings}`));
+      downloadCsv('NovaPOS_BaoGiaSi_B2B.csv', lines.join('\n'));
     }
 
-    // ==================== MODULE 3: SHIFT HISTORY ====================
+    // ================= TAB 3: SHIFT HISTORY & REFUND =================
     function renderShiftHistory() {
-      const ok = shiftHistory.filter(x => x.status === 'HOAN_TAT');
-      const rev = ok.reduce((s, x) => s + x.grandTotal, 0);
-      const vat = ok.reduce((s, x) => s + x.taxAmount, 0);
-      const disc = ok.reduce((s, x) => s + x.discountAmount, 0);
-      document.getElementById('shift-kpis').innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Doanh Thu Ca Làm Việc</div><div class="kpi-val" style="color:var(--primary-hover);">${fmtVnd(rev)}</div><div class="kpi-sub">${ok.length} hóa đơn hoàn tất</div></div>
-        <div class="kpi-card"><div class="kpi-label">Thuế VAT 8% Thu Hộ</div><div class="kpi-val">${fmtVnd(vat)}</div><div class="kpi-sub">Tính bởi VietnamVat.dll</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng Chiết Khấu VIP</div><div class="kpi-val" style="color:var(--accent);">${fmtVnd(disc)}</div><div class="kpi-sub">Tính bởi TieredVip.dll</div></div>
-        <div class="kpi-card"><div class="kpi-label">Bản Ghi Kiểm Toán</div><div class="kpi-val">${shiftHistory.length} Audit</div><div class="kpi-sub">Lưu bởi EventLogger.dll</div></div>
-      `;
+      const done = shiftHistory.filter(o => o.status === 'HOAN_TAT');
+      document.getElementById('sh-rev').textContent = fmtVnd(done.reduce((s, o) => s + o.grandTotal, 0));
+      document.getElementById('sh-cnt').textContent = `${done.length} / ${shiftHistory.length}`;
+      document.getElementById('sh-vat').textContent = fmtVnd(done.reduce((s, o) => s + o.taxAmount, 0));
+      document.getElementById('sh-disc').textContent = fmtVnd(done.reduce((s, o) => s + o.discountAmount, 0));
 
-      document.getElementById('history-tbody').innerHTML = shiftHistory.map((r, i) => `
-        <tr style="${r.status === 'DA_HUY' ? 'opacity:0.55;' : ''}">
-          <td><strong>${r.orderCode}</strong><br/><span style="font-size:11.5px;color:var(--ink-muted);">${r.timestamp}</span></td>
-          <td>${r.customerName}<br/><span class="badge badge-sky">${r.tier}</span></td>
-          <td>Giảm -${fmtVnd(r.discountAmount)}<br/><span style="font-size:11.5px;color:var(--ink-muted);">VAT: ${fmtVnd(r.taxAmount)}</span></td>
-          <td style="font-family:var(--font-head);font-weight:700;">${fmtVnd(r.grandTotal)}</td>
-          <td>${r.paymentChannel}<br/><code class="mono">${r.auditId}</code></td>
-          <td><code class="mono">${r.pricingDll}</code> + <code class="mono">${r.paymentDll}</code></td>
+      const tbody = document.getElementById('history-tbody');
+      if (!shiftHistory.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink-muted);">Chưa có hóa đơn nào trong ca. Hãy chốt đơn ở Tab 1 để ghi nhận nhật ký kiểm toán.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = shiftHistory.map((o, idx) => `
+        <tr>
+          <td><strong>${o.orderCode}</strong><br/><small style="color:var(--ink-muted);">${o.timestamp}</small></td>
+          <td>${o.customerName}<br/><span class="badge b-sky">${o.tier}</span></td>
+          <td>${o.paymentChannel}<br/><code class="mono">${o.transactionId}</code> · <code class="mono">${o.auditId}</code></td>
+          <td style="font-size:11.5px;"><code class="mono">${o.pricingId.split('.').pop()}</code> · <code class="mono">${o.shippingId.split('.').pop()}</code> · <code class="mono">${o.paymentId.split('.').pop()}</code></td>
+          <td><strong>${fmtVnd(o.grandTotal)}</strong></td>
+          <td>${o.status === 'HOAN_TAT' ? '<span class="badge b-green">Hoàn tất</span>' : '<span class="badge b-red">Đã hoàn trả</span>'}</td>
           <td style="white-space:nowrap;">
-            <button class="btn btn-ghost btn-sm" onclick="openReceiptModal(shiftHistory[${i}])">Xem bill</button>
-            ${r.status === 'HOAN_TAT'
-              ? `<button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="refundOrder(${i})">Hoàn trả</button>`
-              : '<span class="badge badge-red">Đã hoàn trả</span>'}
+            <button class="btn btn-ghost" style="min-height:30px;padding:4px 9px;font-size:11.5px;" onclick="openReceiptModal(shiftHistory[${idx}])">Xem HĐ</button>
+            ${o.status === 'HOAN_TAT' ? `<button class="btn btn-ghost" style="min-height:30px;padding:4px 9px;font-size:11.5px;color:var(--danger);" onclick="refundOrder(${idx})">Hoàn trả</button>` : ''}
           </td>
         </tr>
       `).join('');
     }
 
     function refundOrder(idx) {
-      const r = shiftHistory[idx];
-      if (!r || r.status !== 'HOAN_TAT') return;
-      r.status = 'DA_HUY';
-      r.items.forEach(item => {
+      const o = shiftHistory[idx];
+      if (!o || o.status !== 'HOAN_TAT') return;
+      o.status = 'HOAN_TRA';
+      o.items.forEach(item => {
         const p = catalog.find(x => x.sku === item.sku);
         if (p) p.stock += item.quantity;
       });
@@ -1100,90 +1160,75 @@
     }
 
     function exportShiftCsv() {
-      const header = 'MaHD,ThoiGian,KhachHang,Hang,TrangThai,TamTinh,ChietKhau,VAT8,TongThanhToan,KenhTT,MaAudit\n';
-      const rows = shiftHistory.map(r => `${r.orderCode},"${r.timestamp}","${r.customerName}",${r.tier},${r.status},${r.subtotal},${r.discountAmount},${r.taxAmount},${r.grandTotal},"${r.paymentChannel}",${r.auditId}`).join('\n');
-      downloadCsv('NovaPOS_BaoCaoKetCa.csv', header + rows);
+      const lines = ['MaHD,ThoiGian,KhachHang,Hang,TamTinh,ChietKhau,VAT8,Ship,TongTien,KenhTT,AuditID,TrangThai'];
+      shiftHistory.forEach(o => lines.push(`"${o.orderCode}","${o.timestamp}","${o.customerName}","${o.tier}",${o.subtotal},${o.discountAmount},${o.taxAmount},${o.shippingFee},${o.grandTotal},"${o.paymentChannel}","${o.auditId}","${o.status}"`));
+      downloadCsv('NovaPOS_BaoCaoKetCa.csv', lines.join('\n'));
     }
 
-    function downloadCsv(filename, content) {
-      const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+    function downloadCsv(filename, text) {
+      const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = filename;
       a.click();
     }
 
-    // ==================== MODULE 4: PLUGINS & FAILOVER ====================
-    function renderPluginsTable() {
-      document.getElementById('plugins-tbody').innerHTML = PLUGIN_META.map(p => `
-        <tr>
-          <td><code class="mono">${p.file}</code><br/><span style="font-size:11.5px;color:var(--ink-muted);">${p.size} (CIL + PE Metadata)</span></td>
-          <td><span class="badge badge-green">○─ ${p.provided}</span></td>
-          <td>${p.required === 'Không' ? '<span style="color:var(--ink-muted);font-size:12px;">Độc lập</span>' : `<span class="badge badge-orange">)─ ${p.required}</span>`}</td>
-          <td><code class="mono">${p.token}</code></td>
-          <td style="font-size:12.5px;">${p.role}</td>
-        </tr>
-      `).join('');
-    }
-
-    function runPosFailoverFault() {
-      document.getElementById('failover-output').innerHTML = `
-        <div class="blame-alert">
-          <div style="font-family:var(--font-head);font-weight:700;color:var(--danger);font-size:15px;margin-bottom:8px;">
-            PHÁT HIỆN SỰ CỐ TẠI QUẦY POS — CÔ LẬP CẤU PHẦN Component.Payment.VietQR.dll
+    // ================= TAB 4: FAILOVER DRILL & PLUGIN TABLE =================
+    async function runPosFailoverFault() {
+      if (!cart.length) resetSampleCart();
+      document.getElementById('dll-payment').value = 'comp.payment.vietqr';
+      const dto = buildRequest(true);
+      let exec;
+      if (isLiveApi) {
+        const res = await fetch('/api/pos/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+        exec = (await res.json()).execution;
+      } else {
+        exec = simExec(dto);
+      }
+      const b = exec.blameReport;
+      document.getElementById('pos-failover-output').innerHTML = `
+        <div style="border:2px solid var(--danger);background:var(--danger-soft);border-radius:12px;padding:16px;">
+          <div style="font-family:var(--font-head);font-weight:700;color:#991B1B;margin-bottom:8px;">PHÁT HIỆN SỰ CỐ CẤU PHẦN TẠI QUẦY POS — BLAME ANALYSIS</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:10px;">
+            <div><strong>Tệp bị cô lập:</strong> <code class="mono">${b.faultyAssemblyFile}</code></div>
+            <div><strong>Giai đoạn:</strong> <span class="badge b-red">${b.violatedStage}</span></div>
+            <div style="grid-column:1/-1;"><strong>Hợp đồng vi phạm:</strong> <code class="mono">${b.violatedRule}</code></div>
+            <div style="grid-column:1/-1;"><strong>Chẩn đoán:</strong> ${b.diagnosticMessage}</div>
           </div>
-          <div style="font-size:13px;margin-bottom:10px;">
-            <strong>Bước 1 (TieredVip.dll) &amp; Bước 2 (GhnAdapter.dll):</strong> <span class="badge badge-green">ĐẠT {P}/{Q}</span><br/>
-            <strong>Bước 3 (Component.Payment.VietQR.dll):</strong> <span class="badge badge-red">VI PHẠM Postcondition {Q} / Timeout &gt; 3000ms</span><br/>
-            <strong>PE Metadata Token:</strong> <code class="mono">Type 0x02000002 · Method 0x06000001</code>
-          </div>
-          <div style="background:#fff;padding:10px 12px;border-radius:8px;font-size:12.5px;color:var(--ink);">
-            <strong>Hành động bảo vệ của COP.Container.dll:</strong> Đã cô lập lỗi tại ranh giới giao diện <code class="mono">IPaymentComponent</code> — máy thu ngân NovaPOS không bị treo, giỏ hàng khách vẫn giữ nguyên. Nhấn <strong>"2. Chuyển nóng sang EWallet.dll &amp; Bán tiếp"</strong> để khôi phục.
-          </div>
+          <div style="background:#DCFCE7;color:#064E3B;padding:10px 12px;border-radius:8px;font-weight:700;font-size:12.5px;">✓ ${b.isolationAction}</div>
         </div>
       `;
     }
 
-    function runPosFailoverRecover() {
+    async function runPosFailoverRecover() {
+      if (!cart.length) resetSampleCart();
       document.getElementById('dll-payment').value = 'comp.payment.ewallet';
-      const sample = simExec({
-        orderCode: 'NPOS-FAILOVER', customerName: 'Khách tại quầy POS #1', tier: 'Gold', province: 'Thái Nguyên',
-        voucherCode: 'COP10', pricingComponentId: 'comp.pricing.tiered-vip', shippingComponentId: 'comp.shipping.ghn-adapter',
-        paymentComponentId: 'comp.payment.ewallet',
-        items: [{ sku: 'MON-27Q', productName: 'Màn hình 27" 2K', unitPrice: 5400000, quantity: 2, weightKg: 4.8 }]
-      });
-      document.getElementById('failover-output').innerHTML = `
-        <div class="recovery-alert">
-          <div style="font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:15px;margin-bottom:6px;">
-            KHÔI PHỤC QUẦY THU NGÂN THÀNH CÔNG (0ms DOWNTIME — HOT-SWAP SANG Component.Payment.EWallet.dll)
-          </div>
-          <div style="font-size:13px;">
-            Hệ thống đã tự động chuyển khe <code class="mono">IPaymentComponent</code> sang Ví SmartPay (HMAC-SHA256) và chốt thành công giao dịch <strong>${fmtVnd(sample.grandTotal)}</strong> · Mã GD: <code class="mono">${sample.payment.transactionId}</code> · Kiểm toán: <code class="mono">${sample.audit.auditId}</code>.
-          </div>
+      const dto = buildRequest(false);
+      let exec;
+      if (isLiveApi) {
+        const res = await fetch('/api/pos/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+        exec = (await res.json()).execution;
+      } else {
+        exec = simExec(dto);
+      }
+      document.getElementById('pos-failover-output').innerHTML = `
+        <div style="border:2px solid var(--primary);background:var(--primary-soft);border-radius:12px;padding:16px;color:var(--ink);">
+          <div style="font-family:var(--font-head);font-weight:700;margin-bottom:6px;">✓ KHÔI PHỤC QUẦY POS THÀNH CÔNG — HOT-SWAP SANG Component.Payment.EWallet.dll</div>
+          <div style="font-size:13px;">Quầy thu ngân đã tự chuyển sang Ví điện tử SmartPay với <strong>0ms downtime</strong>: Mã GD <code class="mono">${exec.payment.transactionId}</code> · Tổng thanh toán <strong>${fmtVnd(exec.grandTotal)}</strong> · Kiểm toán <code class="mono">${exec.audit.auditId}</code>.</div>
         </div>
       `;
     }
 
     async function init() {
-      renderPluginsTable();
-      // Tạo sẵn 2 hóa đơn đầu ca để Tab 3 có dữ liệu ngay
-      shiftHistory = [
-        {
-          orderCode: 'NPOS-091520', timestamp: '22/12/2026 09:15:20', customerName: 'Công ty TNHH Minh Khôi', tier: 'Platinum', province: 'Hà Nội',
-          subtotal: 31150000, discountAmount: 6230000, taxAmount: 1993600, shippingFee: 0, grandTotal: 26913600,
-          paymentChannel: 'VietQR Napas247', transactionId: 'VQR-88A12F', auditId: 'AUD-3999',
-          pricingDll: 'TieredVip.dll', shippingDll: 'GhnAdapter.dll', paymentDll: 'VietQR.dll', status: 'HOAN_TAT',
-          items: [{ sku: 'LAP-THINK', productName: 'Laptop ThinkPad X1', unitPrice: 28500000, quantity: 1, weightKg: 1.15 }, { sku: 'RAM-32G', productName: 'Kit RAM DDR5 32GB', unitPrice: 2650000, quantity: 1, weightKg: 0.25 }]
-        },
-        {
-          orderCode: 'NPOS-100412', timestamp: '22/12/2026 10:04:12', customerName: 'Nguyễn Minh Tuấn', tier: 'Regular', province: 'Thái Nguyên',
-          subtotal: 3000000, discountAmount: 50000, taxAmount: 236000, shippingFee: 0, grandTotal: 3186000,
-          paymentChannel: 'SmartPay E-Wallet', transactionId: 'WAL-77C09E', auditId: 'AUD-4000',
-          pricingDll: 'Standard.dll', shippingDll: 'GhnAdapter.dll', paymentDll: 'EWallet.dll', status: 'HOAN_TAT',
-          items: [{ sku: 'SSD-1TB', productName: 'Ổ cứng NVMe Gen4 1TB', unitPrice: 1850000, quantity: 1, weightKg: 0.4 }, { sku: 'KB-MECH', productName: 'Bàn phím cơ 75%', unitPrice: 1150000, quantity: 1, weightKg: 1.2 }]
-        }
-      ];
-      document.getElementById('nav-history-count').textContent = shiftHistory.length;
+      document.getElementById('plugin-table-body').innerHTML = PLUGIN_META.map(p => `
+        <tr>
+          <td><code class="mono">${p.file}</code></td>
+          <td><span class="badge b-sky">${p.slot}</span></td>
+          <td><span class="badge b-green">○─ ${p.prov}</span><br/><small style="color:var(--ink-muted);">Req: ${p.req}</small></td>
+          <td><code class="mono">${p.tok}</code></td>
+          <td>${p.role}</td>
+        </tr>
+      `).join('');
 
       const preferStatic = location.protocol === 'file:' || location.hostname.endsWith('github.io');
       if (!preferStatic) {
@@ -1193,13 +1238,13 @@
           if (res.ok) {
             const data = await res.json();
             isLiveApi = true;
-            catalog = data.catalog.map((p, i) => ({ ...p, icon: INITIAL_PRODUCTS[i]?.icon || 'chip' }));
-            document.getElementById('pos-runtime-text').textContent = `.NET 9 Live (:5299) · Nạp ${data.reusedAssembliesCount} .DLL thật`;
+            catalog = data.catalog.map((p, idx) => ({ ...p, icon: INITIAL_PRODUCTS[idx]?.icon || 'chip' }));
+            document.getElementById('pos-runtime-text').textContent = `.NET 9 Live (:5299) · ${data.reusedAssembliesCount} .DLL thật`;
           }
         } catch { isLiveApi = false; }
       }
       if (!isLiveApi) {
-        document.getElementById('pos-runtime-text').textContent = 'Web Demo NovaPOS · 8 .DLL Hộp đen';
+        document.getElementById('pos-runtime-text').textContent = 'NovaPOS Suite · 8 .DLL Hộp đen';
       }
       renderCatalog();
       resetSampleCart();
